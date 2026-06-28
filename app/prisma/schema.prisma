@@ -1,0 +1,225 @@
+// Prisma schema — personal AI/ML career command center
+// Reference tables are seeded from prisma/seed.ts (ported from the two source HTMLs).
+// User-state tables hold the single local profile's progress.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// ----------------------------------------------------------------------------
+// REFERENCE DATA (seeded)
+// ----------------------------------------------------------------------------
+
+/// The Replaceability Index — 98 occupations scored 0–100.
+model Occupation {
+  id         Int    @id @default(autoincrement())
+  role       String @unique
+  sector     String
+  score      Int // replaceability 0–100
+  salary     String // display string, e.g. "$133K" / "varies"
+  growth     String // display string, e.g. "+15%"
+  horizon    String // "1y" | "5y" | "10y"
+  employment Int // US headcount
+  summary    String
+  drivers    String // JSON-encoded string[]
+  evidence   String
+
+  @@index([sector])
+}
+
+/// Skill stack layers (L0..L3).
+model SkillLayer {
+  id     String  @id // "found" | "core" | "gen" | "ops"
+  no     String // "L0".."L3"
+  title  String
+  tier   String // "found" | "must" | "hot" | "edge"
+  meta   String
+  order  Int
+  skills Skill[]
+}
+
+/// Individual skills inside a layer (the 19 assessable skills).
+model Skill {
+  id          String         @id // "py","sql",...
+  layer       SkillLayer     @relation(fields: [layerId], references: [id])
+  layerId     String
+  name        String
+  sub         String
+  description String
+  demand      Int // 1..5
+  weight      Int // importance for fresher target
+  order       Int
+  gapAction   String // one-line action hint
+  resources   Resource[]
+  ratings     SkillRating[]
+  pathKeys    PathSkillKey[]
+}
+
+/// Learning resources (courses & tutorials) tied to a skill.
+model Resource {
+  id       Int    @id @default(autoincrement())
+  title    String
+  url      String
+  provider String
+  skill    Skill  @relation(fields: [skillId], references: [id])
+  skillId  String
+  fmt      String // course | video | docs | tutorial | book
+  lvl      String // intro | core | advanced
+  cost     String // free | freemium | paid
+  note     String
+
+  @@index([skillId])
+}
+
+/// Career tracks (Mumbai fintech / remote-Bengaluru / GenAI).
+model Path {
+  id   String         @id // "mum" | "blr" | "gen"
+  name String
+  note String
+  keys PathSkillKey[]
+}
+
+/// Weight of a skill within a path (for path-fit scoring).
+model PathSkillKey {
+  id      Int    @id @default(autoincrement())
+  path    Path   @relation(fields: [pathId], references: [id])
+  pathId  String
+  skill   Skill  @relation(fields: [skillId], references: [id])
+  skillId String
+  weight  Int
+
+  @@unique([pathId, skillId])
+}
+
+/// Salary bands per city + experience (India + remote-US).
+model SalaryBand {
+  id    Int    @id @default(autoincrement())
+  city  String // "blr","mum","hyd","ncr","remote"
+  label String
+  exp   String // "fresher" | "mid" | "senior"
+  low   Int // LPA
+  high  Int // LPA
+  col   Float // cost-of-living factor vs Bengaluru
+  edge  String
+
+  @@unique([city, exp])
+}
+
+/// India city job-share table.
+model City {
+  id    Int     @id @default(autoincrement())
+  name  String
+  share Float
+  sal   String
+  basis String
+  pin   String? // "home" or null
+  order Int
+}
+
+/// Hiring employers grouped by segment.
+model Employer {
+  id      Int    @id @default(autoincrement())
+  segment String // "gcc" | "startup" | "mumbai"
+  name    String
+  role    String
+  order   Int
+}
+
+/// Portfolio projects.
+model Project {
+  id          String          @id // "p1".."p6"
+  no          String
+  title       String
+  market      String // "mum" | "blr" | "both"
+  marketLabel String
+  description String
+  stack       String // JSON-encoded string[]
+  order       Int
+  statuses    ProjectStatus[]
+}
+
+/// Roadmap steps.
+model RoadmapStep {
+  id          String       @id // "s1".."s6"
+  no          String
+  title       String
+  whenLabel   String
+  description String
+  deliver     String
+  defaultDone Boolean
+  order       Int
+  statuses    StepStatus[]
+}
+
+// ----------------------------------------------------------------------------
+// USER STATE (mutated by the app)
+// ----------------------------------------------------------------------------
+
+/// Single local profile.
+model Profile {
+  id        Int             @id @default(autoincrement())
+  name      String          @default("me")
+  ratings   SkillRating[]
+  projects  ProjectStatus[]
+  steps     StepStatus[]
+  savedJobs SavedJob[]
+  createdAt DateTime        @default(now())
+}
+
+/// Jobs bookmarked by the user from the Jobs Today page.
+model SavedJob {
+  id        Int      @id @default(autoincrement())
+  profileId Int
+  profile   Profile  @relation(fields: [profileId], references: [id])
+  jobId     String
+  title     String
+  company   String
+  location  String
+  applyUrl  String
+  postedAt  String
+  snippet   String
+  tags      String   @default("[]") // JSON-encoded string[]
+  savedAt   DateTime @default(now())
+  // interested | applied | interview | offer | rejected
+  status    String   @default("interested")
+
+  @@unique([profileId, jobId])
+}
+
+model SkillRating {
+  id        Int     @id @default(autoincrement())
+  profile   Profile @relation(fields: [profileId], references: [id])
+  profileId Int
+  skill     Skill   @relation(fields: [skillId], references: [id])
+  skillId   String
+  value     Int // 0..3
+
+  @@unique([profileId, skillId])
+}
+
+model ProjectStatus {
+  id        Int     @id @default(autoincrement())
+  profile   Profile @relation(fields: [profileId], references: [id])
+  profileId Int
+  project   Project @relation(fields: [projectId], references: [id])
+  projectId String
+  done      Boolean @default(false)
+
+  @@unique([profileId, projectId])
+}
+
+model StepStatus {
+  id        Int         @id @default(autoincrement())
+  profile   Profile     @relation(fields: [profileId], references: [id])
+  profileId Int
+  step      RoadmapStep @relation(fields: [stepId], references: [id])
+  stepId    String
+  done      Boolean     @default(false)
+
+  @@unique([profileId, stepId])
+}

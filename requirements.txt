@@ -1,0 +1,38 @@
+# Project Dependencies Reference
+# This is a Node.js/Next.js project — actual deps are in app/package.json.
+# This file is a human-readable summary for quick reference.
+
+# ── Runtime ──────────────────────────────────────────────────────────────
+next@16                    # App Router, Turbopack, React Server Components
+react@19                   # Concurrent features, Server Components
+react-dom@19
+typescript@5
+
+# ── Database ─────────────────────────────────────────────────────────────
+@prisma/client@7           # Type-safe ORM, SQLite via driver adapter
+prisma@7                   # CLI: migrate, seed, studio, generate
+@prisma/adapter-better-sqlite3
+better-sqlite3             # Prebuilt binary — no native compile on Windows
+
+# ── Styling ──────────────────────────────────────────────────────────────
+tailwindcss@4              # Utility CSS, v4 @theme token system
+postcss
+
+# ── Charts ───────────────────────────────────────────────────────────────
+recharts                   # Market page: 5 charts (bar, scatter, horizontal bar)
+
+# ── Fonts ────────────────────────────────────────────────────────────────
+# Loaded via next/font/google (no npm package needed):
+# Fraunces (display/headers), Inter (body), JetBrains Mono (labels/data)
+
+# ── External APIs ────────────────────────────────────────────────────────
+# Adzuna Jobs API — https://developer.adzuna.com (free, 250 calls/day)
+# Credentials: ADZUNA_APP_ID, ADZUNA_APP_KEY in app/.env
+
+# ── Dev ──────────────────────────────────────────────────────────────────
+eslint
+@types/node
+@types/react
+@types/react-dom
+@types/better-sqlite3
+tsx                        # Runs prisma/seed.ts directly

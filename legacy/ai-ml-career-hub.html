@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI/ML Career Hub · India 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBFAF7; --surface:#FFFFFF; --surface-2:#F6F4EE;
+    --ink:#16150F; --ink-2:#56544B; --ink-3:#8A887C;
+    --line:#E7E4DA; --line-2:#D6D2C5;
+    --indigo:#3A2EAB; --indigo-2:#5A4DD6; --indigo-soft:#ECEAFB;
+    --teal:#0D8B73; --teal-soft:#E0F2EC;
+    --amber:#C77A0A; --amber-soft:#FBEFD9;
+    --rose:#B23A56; --rose-soft:#FBE7EC;
+    --ok:#0D8B73; --radius:10px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.6;font-size:15px;-webkit-font-smoothing:antialiased}
+  .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  h2,h3,h4{font-family:'Space Grotesk';letter-spacing:-.02em}
+  button{font-family:inherit}
+  :focus-visible{outline:2px solid var(--indigo);outline-offset:2px;border-radius:4px}
+
+  /* progress bar at very top */
+  #scrollbar{position:fixed;top:0;left:0;height:3px;background:var(--indigo);z-index:100;width:0%}
+
+  /* header */
+  header.top{position:sticky;top:0;z-index:60;background:rgba(251,250,247,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .top-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 24px;max-width:1120px;margin:0 auto;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--indigo);position:relative;flex:none}
+  .brand .dot::after{content:"";position:absolute;inset:-5px;border:1px solid var(--indigo);border-radius:50%;opacity:.35}
+  .brand h1{font-size:15px;font-weight:600}
+  .brand span{display:block;font-size:11px;color:var(--ink-3);margin-top:1px}
+  nav.jump{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+  nav.jump a{font-size:12.5px;color:var(--ink-2);text-decoration:none;padding:5px 10px;border-radius:6px;font-weight:500;transition:.15s}
+  nav.jump a:hover,nav.jump a.active{background:var(--indigo-soft);color:var(--indigo)}
+  .hdr-score{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);padding:5px 11px;border-radius:30px;font-weight:500}
+  .hdr-score b{font-family:'JetBrains Mono';color:var(--indigo)}
+
+  /* hero */
+  .hero{padding:54px 0 38px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:'JetBrains Mono';font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--indigo);font-weight:500;margin-bottom:16px}
+  .hero h2{font-size:clamp(30px,5vw,48px);line-height:1.07;font-weight:600;max-width:19ch}
+  .hero h2 em{font-style:normal;color:var(--indigo)}
+  .hero p.sub{margin-top:18px;font-size:16.5px;color:var(--ink-2);max-width:64ch}
+  .hero-cta{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+  .btn{font-size:14px;font-weight:600;padding:11px 20px;border-radius:9px;cursor:pointer;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:.16s}
+  .btn:hover{border-color:var(--indigo);color:var(--indigo)}
+  .btn.primary{background:var(--indigo);border-color:var(--indigo);color:#fff}
+  .btn.primary:hover{background:var(--indigo-2);color:#fff}
+
+  .statband{display:grid;grid-template-columns:repeat(4,1fr);margin-top:38px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+  .statband .cell{padding:18px 20px;border-right:1px solid var(--line)}
+  .statband .cell:last-child{border-right:none}
+  .statband .num{font-family:'Space Grotesk';font-size:28px;font-weight:600;line-height:1}
+  .statband .num small{font-size:15px;color:var(--ink-3)}
+  .statband .lab{font-size:12px;color:var(--ink-2);margin-top:7px;line-height:1.4}
+  .statband .src{font-size:10px;color:var(--ink-3);margin-top:5px;font-family:'JetBrains Mono'}
+
+  section{padding:52px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:13px;margin-bottom:8px}
+  .sec-no{font-family:'JetBrains Mono';font-size:12px;color:var(--indigo);font-weight:500}
+  .sec-head h3{font-size:25px;font-weight:600}
+  .sec-intro{color:var(--ink-2);max-width:66ch;margin-bottom:28px;font-size:15.5px}
+
+  /* ====== ASSESSMENT ====== */
+  .assess-shell{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .assess-top{display:grid;grid-template-columns:1.4fr 1fr;gap:0}
+  @media(max-width:820px){.assess-top{grid-template-columns:1fr}}
+  .assess-rate{padding:24px;border-right:1px solid var(--line)}
+  @media(max-width:820px){.assess-rate{border-right:none;border-bottom:1px solid var(--line)}}
+  .assess-rate > p.help{font-size:12.5px;color:var(--ink-3);margin-bottom:18px;line-height:1.5}
+  .rate-scale{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px;font-size:11px;color:var(--ink-3);font-family:'JetBrains Mono'}
+  .rate-scale span{display:inline-flex;align-items:center;gap:5px}
+  .rate-scale i{width:8px;height:8px;border-radius:50%;display:block}
+  .r0{background:var(--line-2)} .r1{background:var(--amber)} .r2{background:var(--indigo)} .r3{background:var(--teal)}
+
+  .rate-group{margin-bottom:18px}
+  .rate-group > .rg-title{font-family:'JetBrains Mono';font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);margin-bottom:10px;display:flex;justify-content:space-between}
+  .rate-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
+  .rate-row:first-of-type{border-top:none}
+  .rate-row .rname{font-size:13.5px;font-weight:500}
+  .rate-row .rname small{display:block;font-weight:400;color:var(--ink-3);font-size:11px;font-family:'JetBrains Mono'}
+  .dots{display:flex;gap:5px;flex:none}
+  .dots button{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line-2);background:var(--surface);cursor:pointer;padding:0;transition:.13s;position:relative}
+  .dots button:hover{border-color:var(--ink-3)}
+  .dots button[data-on="1"]{border-color:var(--amber)} .dots button[data-on="1"]{background:var(--amber)}
+  .dots button[data-on="2"]{border-color:var(--indigo);background:var(--indigo)}
+  .dots button[data-on="3"]{border-color:var(--teal);background:var(--teal)}
+
+  .assess-result{padding:24px;background:var(--surface-2)}
+  .ring-wrap{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+  .ring{width:104px;height:104px;flex:none;position:relative}
+  .ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring .pct b{font-family:'Space Grotesk';font-size:27px;font-weight:600;line-height:1}
+  .ring .pct span{font-size:10px;color:var(--ink-3);font-family:'JetBrains Mono';text-transform:uppercase;letter-spacing:.05em}
+  .ring-side h4{font-size:16px;font-weight:600;margin-bottom:3px}
+  .ring-side p{font-size:12.5px;color:var(--ink-2);line-height:1.45}
+
+  .radar-box{margin:6px 0 16px;display:flex;justify-content:center}
+  .layer-bars{display:flex;flex-direction:column;gap:9px;margin-bottom:18px}
+  .lbar{display:grid;grid-template-columns:118px 1fr 38px;align-items:center;gap:10px}
+  .lbar .lb-name{font-size:12px;color:var(--ink-2);font-family:'JetBrains Mono')}
+  .lbar .lb-track{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+  .lbar .lb-fill{height:100%;border-radius:4px;background:var(--indigo);width:0;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+  .lbar .lb-pct{font-size:11.5px;text-align:right;font-family:'JetBrains Mono';color:var(--ink-2)}
+
+  .gap-block{border-top:1px solid var(--line);padding-top:16px}
+  .gap-block h4{font-size:13px;font-family:'JetBrains Mono';text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin-bottom:12px}
+  .gap-item{display:flex;gap:11px;padding:10px 0;border-top:1px solid var(--line)}
+  .gap-item:first-of-type{border-top:none}
+  .gap-rank{width:22px;height:22px;border-radius:6px;background:var(--rose-soft);color:var(--rose);font-family:'JetBrains Mono';font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+  .gap-body .gn{font-size:13.5px;font-weight:600}
+  .gap-body .ga{font-size:12.5px;color:var(--ink-2);margin-top:2px;line-height:1.45}
+  .gap-empty{font-size:13px;color:var(--teal);padding:8px 0;display:flex;align-items:center;gap:8px}
+
+  .path-fit{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-top:18px}
+  @media(max-width:560px){.path-fit{grid-template-columns:1fr}}
+  .pf{background:var(--surface);padding:13px 14px;position:relative}
+  .pf.lead{background:var(--indigo-soft)}
+  .pf .pf-name{font-size:12.5px;font-weight:600;font-family:'Space Grotesk'}
+  .pf .pf-score{font-family:'Space Grotesk';font-size:22px;font-weight:600;margin-top:4px}
+  .pf .pf-score small{font-size:12px;color:var(--ink-3)}
+  .pf .pf-tag{position:absolute;top:11px;right:11px;font-size:9px;font-family:'JetBrains Mono';background:var(--indigo);color:#fff;padding:2px 6px;border-radius:10px;text-transform:uppercase;letter-spacing:.05em}
+  .pf .pf-note{font-size:11px;color:var(--ink-2);margin-top:5px;line-height:1.4}
+
+  .assess-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 24px;border-top:1px solid var(--line);background:var(--surface);flex-wrap:wrap}
+  .assess-foot .saved{font-size:12px;color:var(--ink-3);display:flex;align-items:center;gap:7px}
+  .assess-foot .saved i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:block}
+  .mini-btn{font-size:12px;font-weight:500;color:var(--ink-2);background:var(--surface);border:1px solid var(--line-2);border-radius:7px;padding:6px 12px;cursor:pointer;transition:.14s}
+  .mini-btn:hover{border-color:var(--rose);color:var(--rose)}
+
+  /* salary */
+  .explorer{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .exp-controls{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+  @media(max-width:680px){.exp-controls{grid-template-columns:1fr}}
+  .ctrl{background:var(--surface);padding:17px 20px}
+  .ctrl > label{display:block;font-size:11px;font-family:'JetBrains Mono';letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+  .seg{display:flex;flex-wrap:wrap;gap:6px}
+  .seg button{font-size:13px;font-weight:500;color:var(--ink-2);background:var(--bg);border:1px solid var(--line-2);border-radius:7px;padding:7px 13px;cursor:pointer;transition:.14s}
+  .seg button:hover{border-color:var(--indigo);color:var(--indigo)}
+  .seg button[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+  .exp-result{padding:24px 20px 26px;border-top:1px solid var(--line)}
+  .res-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:4px}
+  .res-context{font-size:13px;color:var(--ink-2)}
+  .res-context b{color:var(--ink);font-weight:600}
+  .res-range{font-family:'Space Grotesk';font-weight:600;font-size:33px;line-height:1;white-space:nowrap}
+  .res-range small{font-size:15px;color:var(--ink-3)}
+  .col-toggle{display:flex;align-items:center;gap:9px;margin:16px 0 6px;font-size:13px;color:var(--ink-2)}
+  .switch{position:relative;width:40px;height:22px;flex:none}
+  .switch input{opacity:0;width:0;height:0}
+  .slider{position:absolute;inset:0;background:var(--line-2);border-radius:20px;cursor:pointer;transition:.2s}
+  .slider::before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+  .switch input:checked + .slider{background:var(--indigo)}
+  .switch input:checked + .slider::before{transform:translateX(18px)}
+  .bar-track{position:relative;height:44px;margin:18px 0 8px;border-radius:8px;background:repeating-linear-gradient(90deg,var(--bg),var(--bg) 1px,transparent 1px,transparent 64px);border:1px solid var(--line)}
+  .bar-fill{position:absolute;top:8px;bottom:8px;border-radius:6px;background:var(--indigo);transition:left .45s cubic-bezier(.2,.7,.2,1),width .45s}
+  .bar-fill::before,.bar-fill::after{content:"";position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--ink)}
+  .bar-fill::before{left:0}.bar-fill::after{right:0}
+  .bar-scale{display:flex;justify-content:space-between;font-family:'JetBrains Mono';font-size:11px;color:var(--ink-3)}
+  .bar-axis-label{text-align:center;font-size:11px;color:var(--ink-3);margin-top:3px;font-family:'JetBrains Mono'}
+  .res-notes{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+  @media(max-width:680px){.res-notes{grid-template-columns:1fr}}
+  .res-notes .n{background:var(--surface);padding:13px 15px}
+  .res-notes .n .k{font-size:11px;font-family:'JetBrains Mono';text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin-bottom:4px}
+  .res-notes .n .v{font-size:13px;color:var(--ink);line-height:1.45}
+
+  /* cities */
+  .ctable{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .ctable th,.ctable td{text-align:left;padding:12px 16px;font-size:13.5px;border-bottom:1px solid var(--line)}
+  .ctable thead th{font-family:'JetBrains Mono';font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);font-weight:500;background:var(--bg)}
+  .ctable tbody tr:last-child td{border-bottom:none}
+  .ctable tbody tr:hover{background:var(--indigo-soft)}
+  .ctable td.city{font-family:'Space Grotesk';font-weight:600;white-space:nowrap}
+  .ctable .minibar{height:6px;border-radius:3px;background:var(--indigo);min-width:3px;display:inline-block;vertical-align:middle;margin-right:8px}
+  .ctable .pin{font-size:10px;font-family:'JetBrains Mono';color:var(--teal);border:1px solid var(--teal);border-radius:20px;padding:1px 7px;margin-left:7px}
+
+  /* skills reference */
+  .skill-legend{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:20px;font-size:12.5px;color:var(--ink-2)}
+  .skill-legend span{display:inline-flex;align-items:center;gap:6px}
+  .lg-dot{width:9px;height:9px;border-radius:2px}
+  .skill-layer{margin-bottom:12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+  .layer-head{display:flex;align-items:center;gap:12px;padding:13px 18px;background:var(--bg);border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
+  .layer-head .lh-no{font-family:'JetBrains Mono';font-size:12px;color:var(--ink-3)}
+  .layer-head h4{font-size:16px;font-weight:600;flex:1}
+  .layer-head .lh-meta{font-size:11.5px;color:var(--ink-3);font-family:'JetBrains Mono'}
+  .layer-head .chev{transition:.2s;color:var(--ink-3)}
+  .layer-head[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+  .layer-head[aria-expanded="false"] + .layer-body{display:none}
+  .layer-body{padding:6px 18px 18px}
+  .skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px}
+  .skill{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--bg)}
+  .skill .st{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .skill .sname{font-weight:600;font-size:14px;font-family:'Space Grotesk'}
+  .skill .sdesc{font-size:12.5px;color:var(--ink-2);margin-top:5px;line-height:1.45}
+  .demand{display:inline-flex;gap:2px}
+  .demand i{width:5px;height:5px;border-radius:50%;background:var(--line-2);display:block}
+  .demand i.on{background:var(--indigo)}
+
+  /* projects */
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.proj-grid{grid-template-columns:1fr}}
+  .proj{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:18px 20px;display:flex;flex-direction:column;position:relative;transition:.18s}
+  .proj:hover{transform:translateY(-2px);border-color:var(--line-2)}
+  .proj.complete{background:var(--teal-soft);border-color:#bfe6da}
+  .proj-check{display:flex;align-items:center;gap:9px;cursor:pointer;margin-bottom:8px;width:fit-content}
+  .proj-check .box{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line-2);display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;transition:.14s}
+  .proj.complete .proj-check .box{background:var(--teal);border-color:var(--teal)}
+  .proj-check .pno{font-family:'JetBrains Mono';font-size:12px;color:var(--ink-3)}
+  .proj h4{font-size:17px;font-weight:600;margin-bottom:8px;line-height:1.2}
+  .proj p{font-size:13.5px;color:var(--ink-2);line-height:1.5;flex:1}
+  .proj .mtag{position:absolute;top:16px;right:16px;font-size:10px;font-family:'JetBrains Mono';padding:3px 8px;border-radius:20px}
+  .m-mum{background:var(--teal-soft);color:#0a5c4d}.m-blr{background:var(--indigo-soft);color:var(--indigo)}.m-both{background:var(--amber-soft);color:#8a5407}
+  .proj.complete .mtag{background:rgba(255,255,255,.6)}
+  .stack{display:flex;flex-wrap:wrap;gap:5px;margin-top:13px}
+  .stack span{font-family:'JetBrains Mono';font-size:11px;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:2px 7px}
+  .proj.complete .stack span{background:rgba(255,255,255,.55)}
+
+  /* employers */
+  .emp-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:760px){.emp-cols{grid-template-columns:1fr}}
+  .emp-col{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:18px}
+  .emp-col h4{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
+  .emp-col .tag{font-size:10px;font-family:'JetBrains Mono';padding:2px 7px;border-radius:20px;font-weight:500}
+  .emp-col .payline{font-size:12px;color:var(--ink-3);font-family:'JetBrains Mono';margin-bottom:12px}
+  .emp-col ul{list-style:none}
+  .emp-col li{font-size:13.5px;padding:6px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+  .emp-col li:first-child{border-top:none}
+  .emp-col li .role{color:var(--ink-3);font-size:11px;font-family:'JetBrains Mono'}
+
+  /* roadmap */
+  .road{position:relative;padding-left:8px}
+  .road-line{position:absolute;left:19px;top:8px;bottom:8px;width:2px;background:var(--line)}
+  .step{display:grid;grid-template-columns:38px 1fr;gap:16px;position:relative;padding:8px 0 22px}
+  .step:last-child{padding-bottom:0}
+  .step .node{width:38px;height:38px;border-radius:50%;background:var(--surface);border:2px solid var(--line-2);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono';font-weight:700;font-size:13px;color:var(--ink-3);z-index:2;cursor:pointer;transition:.16s}
+  .step.done .node{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+  .step .sc h4{font-size:16px;font-weight:600;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .step.done .sc h4{color:var(--ink-3)}
+  .step .sc .when{font-size:11px;font-family:'JetBrains Mono';color:var(--ink-3);border:1px solid var(--line);border-radius:20px;padding:2px 9px}
+  .step .sc p{font-size:13.5px;color:var(--ink-2);margin-top:5px;max-width:64ch}
+  .step .sc .deliver{margin-top:7px;font-size:12.5px;color:var(--teal);display:flex;align-items:center;gap:6px}
+
+  .callout{background:var(--ink);color:#F4F2EA;border-radius:14px;padding:30px 32px;margin-top:6px}
+  .callout .eyebrow{color:#A99CF5}
+  .callout h3{font-size:21px;font-weight:600;margin-bottom:14px;color:#fff}
+  .callout p{color:#C9C6BC;font-size:15px;max-width:70ch}
+  .callout p+p{margin-top:12px}
+  .callout b{color:#fff}.callout .hl{color:#9FE6D4}
+
+  footer{padding:34px 0 60px;color:var(--ink-3);font-size:12.5px}
+  footer .srcs{font-family:'JetBrains Mono';line-height:1.8;margin-top:12px}
+
+  @media(max-width:900px){nav.jump{display:none}}
+  @media(max-width:760px){.statband{grid-template-columns:1fr 1fr}.statband .cell:nth-child(2){border-right:none}.statband .cell:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+
+  /* resource links in gaps */
+  .res-links{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .res-links a{font-size:11px;color:var(--indigo);background:var(--indigo-soft);border:1px solid transparent;border-radius:5px;padding:2px 8px;text-decoration:none;font-family:'JetBrains Mono',monospace;transition:.14s;white-space:nowrap}
+  .res-links a:hover{background:var(--indigo);color:#fff}
+
+  /* export button */
+  .export-btn{font-size:12px;font-weight:500;color:var(--indigo);background:var(--indigo-soft);border:1px solid transparent;border-radius:7px;padding:6px 12px;cursor:pointer;transition:.14s;display:inline-flex;align-items:center;gap:5px}
+  .export-btn:hover{background:var(--indigo);color:#fff}
+</style>
+</head>
+<body>
+<div id="scrollbar"></div>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="dot"></div>
+      <div><h1>AI/ML Career Hub</h1><span>India · 2026 · personalized</span></div>
+    </div>
+    <nav class="jump" id="nav">
+      <a href="#assess">Assessment</a>
+      <a href="#salary">Salary</a>
+      <a href="#cities">Cities</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#employers">Employers</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+    <div class="hdr-score" id="hdrScore" title="your overall readiness">Readiness <b id="hdrPct">—</b></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">Assess · plan · track · land the role</div>
+    <h2>Your command center for breaking into <em>AI/ML engineering</em> in India.</h2>
+    <p class="sub">Rate your skills once and the hub builds a personalized gap analysis against fresher-level roles, scores your fit across three paths, and tracks your projects and roadmap — all saved between visits. Tuned for Mumbai fintech, remote-Bengaluru, and the GenAI track.</p>
+    <div class="hero-cta">
+      <a href="#assess" class="btn primary">Start self-assessment →</a>
+      <a href="#salary" class="btn">Explore salaries</a>
+    </div>
+
+    <div class="statband">
+      <div class="cell"><div class="num">1M<small>+</small></div><div class="lab">AI/ML roles India needs by end of 2026</div><div class="src">NASSCOM · ET</div></div>
+      <div class="cell"><div class="num">~53<small>%</small></div><div class="lab">of senior AI/ML positions left unfilled</div><div class="src">market est.</div></div>
+      <div class="cell"><div class="num">&lt;3<small>%</small></div><div class="lab">of 1.5M annual eng grads have real AI/ML skills</div><div class="src">supply-side</div></div>
+      <div class="cell"><div class="num">+40<small>%</small></div><div class="lab">YoY growth in AI postings; freshers +22%</div><div class="src">NASSCOM</div></div>
+    </div>
+  </div>
+
+  <!-- ============ ASSESSMENT ============ -->
+  <section id="assess">
+    <div class="sec-head"><span class="sec-no">01</span><h3>Skill self-assessment &amp; gap analysis</h3></div>
+    <p class="sec-intro">Rate yourself honestly on each skill — the four dots run from not started → learning → confident → job-ready. The right panel recomputes live: overall readiness for fresher roles, where your gaps are, and which of the three career paths you're closest to today.</p>
+
+    <div class="assess-shell">
+      <div class="assess-top">
+        <div class="assess-rate">
+          <p class="help">Click a dot per skill. Empty = haven't started. Your ratings save automatically.</p>
+          <div class="rate-scale">
+            <span><i class="r0"></i>not started</span>
+            <span><i class="r1"></i>learning</span>
+            <span><i class="r2"></i>confident</span>
+            <span><i class="r3"></i>job-ready</span>
+          </div>
+          <div id="rateGroups"></div>
+        </div>
+
+        <div class="assess-result">
+          <div class="ring-wrap">
+            <div class="ring" id="ring"></div>
+            <div class="ring-side">
+              <h4 id="readLabel">Not started</h4>
+              <p id="readNote">Rate your skills on the left to generate your personalized analysis.</p>
+            </div>
+          </div>
+
+          <div class="radar-box" id="radarBox"></div>
+
+          <div class="layer-bars" id="layerBars"></div>
+
+          <div class="gap-block">
+            <h4>Your top gaps to close</h4>
+            <div id="gapList"></div>
+          </div>
+
+          <div class="gap-block" style="margin-top:16px">
+            <h4>Path fit · which track suits you today</h4>
+            <div class="path-fit" id="pathFit"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="assess-foot">
+        <div class="saved"><i></i><span id="savedMsg">Progress saves to this browser</span></div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="export-btn" id="exportBtn" title="Download readiness summary as PNG">↓ Save snapshot</button>
+          <button class="mini-btn" id="resetBtn">Reset assessment</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SALARY ============ -->
+  <section id="salary">
+    <div class="sec-head"><span class="sec-no">02</span><h3>Salary explorer</h3></div>
+    <p class="sec-intro">Total CTC at product companies, startups and GCCs — the bands that actually hire ML engineers. Toggle cost-of-living to see real purchasing power relative to Bengaluru. IT-services "ML" roles sit 35–45% lower.</p>
+    <div class="explorer">
+      <div class="exp-controls">
+        <div class="ctrl"><label>City / market</label>
+          <div class="seg" id="citySeg">
+            <button data-city="blr" aria-pressed="true">Bengaluru</button>
+            <button data-city="mum">Mumbai</button>
+            <button data-city="hyd">Hyderabad</button>
+            <button data-city="ncr">Delhi NCR</button>
+            <button data-city="remote">Remote (US firms)</button>
+          </div>
+        </div>
+        <div class="ctrl"><label>Experience</label>
+          <div class="seg" id="expSeg">
+            <button data-exp="fresher" aria-pressed="true">Fresher · 0–2 yr</button>
+            <button data-exp="mid">Mid · 3–6 yr</button>
+            <button data-exp="senior">Senior · 7+ yr</button>
+          </div>
+        </div>
+      </div>
+      <div class="exp-result">
+        <div class="res-top">
+          <div class="res-context">CTC for <b id="ctxRole">a fresher AI/ML engineer</b> in <b id="ctxCity">Bengaluru</b></div>
+          <div class="res-range mono" id="rangeOut">₹8–18 <small>LPA</small></div>
+        </div>
+        <div class="col-toggle">
+          <label class="switch"><input type="checkbox" id="colToggle"><span class="slider"></span></label>
+          <span id="colLabel">Show cost-of-living adjusted (real purchasing power)</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+        <div class="bar-scale mono"><span>₹0</span><span>₹20</span><span>₹40</span><span>₹60</span><span>₹80L</span></div>
+        <div class="bar-axis-label" id="axisLabel">annual total compensation (LPA)</div>
+        <div class="res-notes">
+          <div class="n"><div class="k">What lifts you to the top of the band</div><div class="v" id="leverOut"></div></div>
+          <div class="n"><div class="k">Local edge</div><div class="v" id="edgeOut"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CITIES ============ -->
+  <section id="cities">
+    <div class="sec-head"><span class="sec-no">03</span><h3>Where the jobs are</h3></div>
+    <p class="sec-intro">Share of national AI job postings (CBRE / Naukri, Dec 2025). Three cities hold the majority. Mumbai is your accessible home market; remote-Bengaluru is the reach.</p>
+    <table class="ctable"><thead><tr><th>City</th><th>AI job share</th><th>Salary (mid–senior)</th><th>Built on</th></tr></thead><tbody id="cityRows"></tbody></table>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills">
+    <div class="sec-head"><span class="sec-no">04</span><h3>The skill stack, in full</h3></div>
+    <p class="sec-intro">The reference behind your assessment, bottom-up. Hiring loops test SQL and a debugger before transformers. Tap a layer to expand; dots show how often each skill appears in 2026 job descriptions.</p>
+    <div class="skill-legend">
+      <span><span class="lg-dot" style="background:var(--ink)"></span>Foundation</span>
+      <span><span class="lg-dot" style="background:var(--rose)"></span>Must-have</span>
+      <span><span class="lg-dot" style="background:var(--indigo)"></span>Hottest (GenAI)</span>
+      <span><span class="lg-dot" style="background:var(--teal)"></span>Salary multiplier</span>
+    </div>
+    <div id="skillLayers"></div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects">
+    <div class="sec-head"><span class="sec-no">05</span><h3>Portfolio that beats certificates</h3></div>
+    <p class="sec-intro">Check off projects as you ship them — it feeds your roadmap progress. The canonical trio is an end-to-end pipeline, a RAG app, and an MLOps deployment. Tags show which market each speaks to.</p>
+    <div style="margin-bottom:16px;font-size:13px;color:var(--ink-2)" class="mono" id="projTally"></div>
+    <div class="proj-grid" id="projGrid"></div>
+  </section>
+
+  <!-- ============ EMPLOYERS ============ -->
+  <section id="employers">
+    <div class="sec-head"><span class="sec-no">06</span><h3>Who's hiring, by segment</h3></div>
+    <p class="sec-intro">Company type is the biggest salary lever — 60–150% gap between IT services and top product companies at the same experience. Anthropic opened its first India office in Bengaluru in early 2026.</p>
+    <div class="emp-cols">
+      <div class="emp-col">
+        <h4>GCCs &amp; BigTech <span class="tag m-blr">highest pay</span></h4>
+        <div class="payline">mid ₹35–65L · senior ₹65–80L+</div>
+        <ul>
+          <li>Google India <span class="role">avg ₹46.5L</span></li>
+          <li>Microsoft AI <span class="role">Hyd / Blr</span></li>
+          <li>Amazon AGI <span class="role">Blr / Hyd</span></li>
+          <li>Walmart Global Tech <span class="role">Blr</span></li>
+          <li>JP Morgan / Goldman <span class="role">fintech GCC</span></li>
+        </ul>
+      </div>
+      <div class="emp-col">
+        <h4>AI-first startups <span class="tag m-both">scarcest</span></h4>
+        <div class="payline">aggressive ESOP-heavy bids</div>
+        <ul>
+          <li>Sarvam AI <span class="role">Indic LLMs</span></li>
+          <li>Krutrim <span class="role">foundation</span></li>
+          <li>Yellow.ai <span class="role">conversational</span></li>
+          <li>Glance / Hippocratic <span class="role">applied AI</span></li>
+          <li>Razorpay · Swiggy · Zomato <span class="role">ML platform</span></li>
+        </ul>
+      </div>
+      <div class="emp-col">
+        <h4>Mumbai fintech-AI <span class="tag m-mum">home turf</span></h4>
+        <div class="payline">35–50% fintech premium</div>
+        <ul>
+          <li>Monsoon CreditTech <span class="role">lending ML</span></li>
+          <li>CRED ML <span class="role">risk / fraud</span></li>
+          <li>Razorpay quant <span class="role">payments</span></li>
+          <li>NBFCs &amp; banks <span class="role">credit risk</span></li>
+          <li>PhonePe · Paytm <span class="role">fraud / scoring</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ROADMAP ============ -->
+  <section id="roadmap">
+    <div class="sec-head"><span class="sec-no">07</span><h3>The 6–9 month path</h3></div>
+    <p class="sec-intro">At 2–3 focused hours a day. Click a node to mark a stage done — it syncs with your readiness. The early nodes are pre-marked since you have a data-science base.</p>
+    <div class="road"><div class="road-line"></div><div id="roadSteps"></div></div>
+  </section>
+
+  <section style="border-bottom:none;padding-bottom:10px">
+    <div class="callout">
+      <div class="eyebrow">The honest read</div>
+      <h3>The bar is rising — and that's the opportunity.</h3>
+      <p>The market has stopped being impressed by basic LLM wrappers. What gets through a hiring loop in 2026 is unglamorous: <b>SQL, Python, one deployment stack, comfort with a debugger, and the ability to read someone else's notebook.</b> The GenAI skills sit <span class="hl">on top of</span> that foundation, not instead of it.</p>
+      <p>For you specifically: Mumbai fintech wants <b>credit scoring, fraud detection, and time-series</b> — projects 1, 3 and 6 are a hiring portfolio for them. Remote-Bengaluru opens the ceiling: senior engineers clear <span class="hl">₹60–80L equivalent</span> serving US teams at Indian cost of living. Build three deployed projects, ship them publicly, and let the work talk.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div>Compiled June 2026 · figures are 2026 benchmarks, not guarantees. Salary varies sharply by company tier, specialisation, and production experience. Your assessment and progress are stored only in this browser.</div>
+    <div class="srcs">sources · NASSCOM · CBRE · Naukri JobSpeak · Glassdoor · Omnivoo · Taggd · BuildFastWithAI · Manpower India · live JD analysis</div>
+  </footer>
+</div>
+
+<script>
+/* =================== DATA =================== */
+const STORE_KEY="aiml_hub_v1";
+const MAX=80;
+
+const salary={
+  blr:{label:"Bengaluru",col:1.00,fresher:[8,18],mid:[15,40],senior:[35,80],edge:"The benchmark — every other city is measured against it. Densest pool of AI-first startups, unicorn ML platforms and GCC teams. Anthropic's first India office opened here in 2026."},
+  mum:{label:"Mumbai",col:1.08,fresher:[8,16],mid:[15,35],senior:[30,55],edge:"India's financial capital. Fintech pays a 35–50% premium for fraud-detection and risk-ML specialists. Smaller pool than Bengaluru but right in your backyard."},
+  hyd:{label:"Hyderabad",col:0.68,fresher:[7,14],mid:[14,32],senior:[30,65],edge:"Strongest GCC market (Microsoft AI, Google AI Cloud, Amazon AGI). Senior pay rivals Bengaluru at far lower cost of living — best real purchasing power."},
+  ncr:{label:"Delhi NCR",col:0.92,fresher:[7,13],mid:[12,25],senior:[25,45],edge:"Top-five market, strong in fintech and consumer-internet AI. Gurugram anchors enterprise SaaS and AI lending / logistics."},
+  remote:{label:"Remote (US firms)",col:0.55,fresher:[10,18],mid:[20,40],senior:[60,80],edge:"Pay aligns to the company's HQ band, not your city. The real arbitrage: US-team pay at Indian cost of living. Ideal for your remote-Bengaluru target."}
+};
+const roleLabel={fresher:"a fresher AI/ML engineer",mid:"a mid-level AI/ML engineer",senior:"a senior AI/ML engineer"};
+const levers={
+  fresher:"A strong GitHub portfolio beats a generic degree. Freshers with Python, PyTorch and 3 deployed projects negotiate the top end at product companies.",
+  mid:"Production experience is the lever — live models with monitoring and retraining, not notebooks. MLOps + a cloud cert add a measurable bump.",
+  senior:"LLM fine-tuning, RAG and LLMOps depth command a 20–40% premium over generalist ML. System-design capability puts you in the top band."
+};
+
+const cities=[
+  {name:"Bengaluru",share:25,sal:"₹15–80L",basis:"AI-first startups, unicorn ML, GCCs, Anthropic India",pin:null},
+  {name:"Delhi NCR",share:24.8,sal:"₹12–45L",basis:"Fintech, e-commerce, enterprise SaaS, AI lending",pin:null},
+  {name:"Mumbai",share:19.2,sal:"₹15–55L",basis:"Fintech AI — fraud, credit risk, algo trading",pin:"home"},
+  {name:"Hyderabad",share:12.5,sal:"₹14–65L",basis:"GCC powerhouse — Microsoft, Google, Amazon",pin:null},
+  {name:"Pune",share:9.6,sal:"₹10–32L",basis:"SaaS-adjacent ML, NVIDIA, enterprise",pin:null},
+  {name:"Chennai",share:6.4,sal:"₹10–28L",basis:"Enterprise AI, data platforms, Zoho / Freshworks",pin:null}
+];
+
+/* skill layers — id used for assessment + gap; weight=importance for fresher target */
+const layers=[
+  {id:"found",tier:"found",no:"L0",title:"Foundation",meta:"non-negotiable",skills:[
+    {id:"py",n:"Python",sub:"OOP · data structures",d:"OOP, data structures, file I/O, virtual envs, clean modular code",dem:5,w:5},
+    {id:"sql",n:"SQL & wrangling",sub:"Pandas · NumPy",d:"Joins, window functions, Pandas, NumPy — 80% of ML work starts here",dem:5,w:5},
+    {id:"math",n:"Math & stats",sub:"linear algebra",d:"Linear algebra, probability, gradient descent, the metrics behind F1/AUC",dem:4,w:4},
+    {id:"git",n:"Git & debugging",sub:"read others' code",d:"Trace a bug, read someone else's notebook — quietly tested in every loop",dem:4,w:4}
+  ]},
+  {id:"core",tier:"must",no:"L1",title:"Core ML",meta:"hiring baseline",skills:[
+    {id:"sk",n:"Scikit-learn",sub:"classical ML",d:"Regression, classification, clustering, pipelines, cross-validation",dem:5,w:5},
+    {id:"pt",n:"PyTorch",sub:"deep learning",d:"The default in Indian product companies in 2026 — prefer over TensorFlow",dem:5,w:5},
+    {id:"fe",n:"Feature engineering",sub:"imbalanced data",d:"Encoding, leakage, imbalanced datasets — separates real work from tutorials",dem:4,w:4},
+    {id:"ev",n:"Model evaluation",sub:"validation",d:"Hyperparameter tuning, validation strategy, precision-recall tradeoffs",dem:4,w:4}
+  ]},
+  {id:"gen",tier:"hot",no:"L2",title:"GenAI & LLM stack",meta:"hottest · 40%+ of JDs",skills:[
+    {id:"rag",n:"RAG pipelines",sub:"retrieval",d:"Retrieval-augmented generation — the single most-requested GenAI skill",dem:5,w:4},
+    {id:"lc",n:"LangChain / LlamaIndex",sub:"orchestration",d:"Tool-calling, agentic workflows, LangGraph",dem:5,w:3},
+    {id:"hf",n:"Hugging Face",sub:"transformers",d:"Model hub, fine-tuning, embeddings, PEFT / LoRA",dem:4,w:3},
+    {id:"vec",n:"Vector databases",sub:"FAISS · Chroma",d:"Pinecone, FAISS, ChromaDB — the backbone of every RAG system",dem:4,w:3},
+    {id:"pe",n:"Prompt & eval",sub:"LLM testing",d:"Chain-of-thought, few-shot, building eval frameworks for LLM output",dem:4,w:3},
+    {id:"ag",n:"Agentic AI",sub:"tool-use",d:"Multi-step reasoning, orchestration — the 2026 frontier",dem:4,w:2}
+  ]},
+  {id:"ops",tier:"edge",no:"L3",title:"MLOps & deployment",meta:"+20–40% salary",skills:[
+    {id:"dk",n:"Docker & FastAPI",sub:"serve models",d:"Containerise and serve via REST — turns a notebook into a product",dem:5,w:4},
+    {id:"ml",n:"MLflow / Kubeflow",sub:"tracking",d:"Experiment tracking, model registry, lifecycle management",dem:4,w:3},
+    {id:"cl",n:"Cloud (AWS/GCP/Azure)",sub:"+30–40% pay",d:"SageMaker, Vertex AI, Azure ML — table-stakes at GCCs",dem:5,w:3},
+    {id:"ci",n:"CI/CD & monitoring",sub:"drift",d:"GitHub Actions, model-drift detection, retraining, incident response",dem:4,w:2},
+    {id:"sv",n:"Model serving",sub:"vLLM · Triton",d:"vLLM, Triton, BentoML — for senior LLM-infra roles",dem:3,w:1}
+  ]}
+];
+
+/* action hint + linked project per skill for gap analysis */
+const gapAction={
+  py:"Reinforce with a small API-driven Python project.",
+  sql:"Drill window functions; rebuild a dataset end-to-end in Pandas.",
+  math:"Khan Academy linear algebra + 3Blue1Brown; tie each concept to a metric.",
+  git:"Practise reading an open-source ML repo and fixing one issue.",
+  sk:"Ship Project 1 (credit risk) — full scikit-learn pipeline.",
+  pt:"Build Project 3 (fraud autoencoder) in PyTorch from scratch.",
+  fe:"Handle class imbalance + SHAP on Project 1.",
+  ev:"Add proper cross-validation and a precision-recall writeup.",
+  rag:"Build Project 2 — a RAG chatbot over PDFs.",
+  lc:"Wire Project 2 with LangChain tool-calling.",
+  hf:"Fine-tune a small model with LoRA (Project 5).",
+  vec:"Add ChromaDB / FAISS retrieval to Project 2.",
+  pe:"Write an eval harness scoring your RAG answers.",
+  ag:"Extend Project 2 into a multi-step agent.",
+  dk:"Containerise any model + serve via FastAPI.",
+  ml:"Add MLflow tracking in Project 4.",
+  cl:"Deploy one project on AWS/GCP free tier; target a cloud cert.",
+  ci:"Add GitHub Actions + drift monitoring (Project 4).",
+  sv:"Serve an LLM with vLLM once core MLOps is solid."
+};
+
+const resources={
+  py:[{l:"Real Python",u:"https://realpython.com"},{l:"CS50P (free)",u:"https://cs50.harvard.edu/python"}],
+  sql:[{l:"Mode SQL Tutorial",u:"https://mode.com/sql-tutorial"},{l:"pgexercises.com",u:"https://pgexercises.com"}],
+  math:[{l:"3Blue1Brown · Linear Algebra",u:"https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab"},{l:"Khan Academy",u:"https://www.khanacademy.org/math/linear-algebra"}],
+  git:[{l:"MIT Missing Semester",u:"https://missing.csail.mit.edu"},{l:"Learn Git Branching",u:"https://learngitbranching.js.org"}],
+  sk:[{l:"scikit-learn User Guide",u:"https://scikit-learn.org/stable/user_guide.html"},{l:"Kaggle Intro to ML",u:"https://www.kaggle.com/learn/intro-to-machine-learning"}],
+  pt:[{l:"PyTorch Tutorials",u:"https://pytorch.org/tutorials"},{l:"fast.ai Practical DL",u:"https://course.fast.ai"},{l:"Karpathy NN: Zero to Hero",u:"https://karpathy.ai/zero-to-hero.html"}],
+  fe:[{l:"Kaggle Feature Engineering",u:"https://www.kaggle.com/learn/feature-engineering"},{l:"SHAP docs",u:"https://shap.readthedocs.io"}],
+  ev:[{l:"scikit-learn Model Selection",u:"https://scikit-learn.org/stable/model_selection.html"},{l:"Neptune.ai eval guide",u:"https://neptune.ai/blog/evaluation-metrics-binary-classification"}],
+  rag:[{l:"LangChain RAG tutorial",u:"https://python.langchain.com/docs/tutorials/rag"},{l:"RAG from scratch (YouTube)",u:"https://www.youtube.com/playlist?list=PLfaIDFEXuae2LXbO1_PKyVJiQ23ZztA0x"}],
+  lc:[{l:"LangChain docs",u:"https://python.langchain.com/docs/introduction"},{l:"LangGraph quickstart",u:"https://langchain-ai.github.io/langgraph/tutorials/introduction"}],
+  hf:[{l:"HF NLP Course",u:"https://huggingface.co/learn/nlp-course"},{l:"PEFT docs",u:"https://huggingface.co/docs/peft"}],
+  vec:[{l:"ChromaDB docs",u:"https://docs.trychroma.com"},{l:"Pinecone Learning Center",u:"https://www.pinecone.io/learn"}],
+  pe:[{l:"Prompt Engineering Guide",u:"https://www.promptingguide.ai"},{l:"Learn Prompting",u:"https://learnprompting.org"}],
+  ag:[{l:"LangGraph agents",u:"https://langchain-ai.github.io/langgraph/concepts/agentic_concepts"},{l:"AutoGen docs",u:"https://microsoft.github.io/autogen"}],
+  dk:[{l:"Docker get started",u:"https://docs.docker.com/get-started"},{l:"FastAPI tutorial",u:"https://fastapi.tiangolo.com/tutorial"}],
+  ml:[{l:"MLflow quickstart",u:"https://mlflow.org/docs/latest/getting-started"},{l:"W&B quickstart",u:"https://docs.wandb.ai/quickstart"}],
+  cl:[{l:"Google ML Crash Course",u:"https://developers.google.com/machine-learning/crash-course"},{l:"AWS ML Blog",u:"https://aws.amazon.com/blogs/machine-learning"}],
+  ci:[{l:"GitHub Actions docs",u:"https://docs.github.com/en/actions"},{l:"Evidently AI tutorial",u:"https://docs.evidentlyai.com/get-started/tutorial"}],
+  sv:[{l:"vLLM docs",u:"https://docs.vllm.ai"},{l:"BentoML docs",u:"https://docs.bentoml.com"}]
+};
+
+/* path definitions — which skills matter for each track */
+const paths=[
+  {id:"mum",name:"Mumbai fintech",note:"credit, fraud, risk, time-series",keys:{py:3,sql:3,sk:3,fe:3,ev:2,pt:2,dk:2,ml:1}},
+  {id:"blr",name:"Remote-Bengaluru product",note:"production ML, full stack, MLOps",keys:{py:3,sql:2,sk:2,pt:3,dk:3,ml:2,cl:2,ci:2,ev:1}},
+  {id:"gen",name:"GenAI specialist",note:"RAG, LLMs, agents",keys:{py:3,rag:3,lc:3,hf:2,vec:2,pe:2,ag:2,dk:1,cl:1}}
+];
+
+const projects=[
+  {id:"p1",no:"P1",t:"Credit risk scoring model",m:"mum",mlab:"Mumbai · Fintech",d:"Loan-default prediction. Handle class imbalance, add SHAP explainability — critical for RBI-compliant lending AI.",stack:["Python","XGBoost","SHAP","scikit-learn","FastAPI"]},
+  {id:"p2",no:"P2",t:"RAG chatbot over documents",m:"both",mlab:"Both markets",d:"Q&A over a PDF corpus. Demonstrates the full GenAI stack that 40%+ of 2026 JDs require.",stack:["LangChain","ChromaDB","Hugging Face","FastAPI","Streamlit"]},
+  {id:"p3",no:"P3",t:"Fraud detection system",m:"mum",mlab:"Mumbai · Fintech",d:"Anomaly detection with classical ML + an autoencoder. Real-time inference endpoint — what BFSI teams ship.",stack:["PyTorch","Isolation Forest","Autoencoders","Docker"]},
+  {id:"p4",no:"P4",t:"End-to-end MLOps pipeline",m:"blr",mlab:"Bengaluru",d:"Any model to production: tracking, versioning, REST API, drift dashboard. Separates notebook engineers from production ones.",stack:["MLflow","Docker","GitHub Actions","Evidently AI"]},
+  {id:"p5",no:"P5",t:"Fine-tuned domain LLM",m:"blr",mlab:"Bengaluru",d:"Fine-tune a small open model (Mistral 7B / Phi-3) with LoRA. Shows you understand training, not just prompting.",stack:["PyTorch","Hugging Face","LoRA / PEFT","W&B"]},
+  {id:"p6",no:"P6",t:"Time-series forecasting",m:"both",mlab:"Both markets",d:"Demand/price forecasting with LSTM + a modern transformer (Chronos / TimesFM). Valued across fintech, e-commerce, supply chain.",stack:["PyTorch","LSTM","Prophet","Plotly"]}
+];
+
+const steps=[
+  {id:"s1",n:"01",t:"Python + data foundation",when:"weeks 1–4",d:"Solidify Python, SQL, Pandas/NumPy. You have a data-science base — reinforcement, not new ground.",deliver:"A Python project that calls an API and processes data",def:true},
+  {id:"s2",n:"02",t:"Core ML fundamentals",when:"weeks 5–10",d:"scikit-learn end to end: regression, classification, clustering, proper validation. Enter Kaggle.",deliver:"Project 1 — credit risk scoring",def:true},
+  {id:"s3",n:"03",t:"Deep learning with PyTorch",when:"weeks 11–16",d:"Neural nets, training loops, CNNs/RNNs. PyTorch first — the Indian-market default.",deliver:"Project 3 — fraud detection autoencoder",def:false},
+  {id:"s4",n:"04",t:"GenAI & LLM stack",when:"weeks 17–24",d:"RAG, LangChain, Hugging Face, vector DBs, agents. The layer that opens the most doors in 2026.",deliver:"Project 2 — RAG chatbot, deployed",def:false},
+  {id:"s5",n:"05",t:"MLOps & deployment",when:"weeks 25–32",d:"Docker, FastAPI, MLflow, one cloud platform. Takes you from notebook to production — and lifts pay 30–40%.",deliver:"Project 4 — end-to-end MLOps pipeline",def:false},
+  {id:"s6",n:"06",t:"Portfolio, write-ups & apply",when:"ongoing",d:"Clean READMEs, deploy on HF Spaces / free cloud, write about what you built. Target Mumbai fintech + remote-Bengaluru.",deliver:"3 deployed projects + a public writing trail",def:false}
+];
+
+/* =================== STATE =================== */
+let state={ratings:{},projects:{},steps:{}};
+function load(){
+  try{const s=JSON.parse(localStorage.getItem(STORE_KEY));if(s)state=Object.assign(state,s);}catch(e){}
+  // default steps
+  if(Object.keys(state.steps).length===0){steps.forEach(s=>state.steps[s.id]=!!s.def);}
+}
+function save(){
+  try{localStorage.setItem(STORE_KEY,JSON.stringify(state));document.getElementById("savedMsg").textContent="Saved · "+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
+  catch(e){document.getElementById("savedMsg").textContent="In-session only (saving blocked here)";}
+}
+load();
+
+/* =================== ASSESSMENT RENDER =================== */
+const allSkills=[];layers.forEach(L=>L.skills.forEach(s=>allSkills.push(Object.assign({layer:L.id,layerTitle:L.title,tier:L.tier},s))));
+
+function renderRateGroups(){
+  document.getElementById("rateGroups").innerHTML=layers.map(L=>`
+    <div class="rate-group tier-${L.tier}">
+      <div class="rg-title"><span>${L.no} · ${L.title}</span></div>
+      ${L.skills.map(s=>`
+        <div class="rate-row">
+          <div class="rname">${s.n}<small>${s.sub}</small></div>
+          <div class="dots" data-skill="${s.id}">
+            ${[1,2,3].map(v=>`<button data-v="${v}" aria-label="${s.n} level ${v}"></button>`).join("")}
+          </div>
+        </div>`).join("")}
+    </div>`).join("");
+  document.querySelectorAll(".dots").forEach(d=>{
+    const sk=d.dataset.skill;
+    d.querySelectorAll("button").forEach(b=>{
+      b.addEventListener("click",()=>{
+        const v=+b.dataset.v;
+        state.ratings[sk]=(state.ratings[sk]===v)?v-1:v; // click same = step down by 1
+        if(state.ratings[sk]<0)state.ratings[sk]=0;
+        paintDots();compute();save();
+      });
+    });
+  });
+  paintDots();
+}
+function paintDots(){
+  document.querySelectorAll(".dots").forEach(d=>{
+    const v=state.ratings[d.dataset.skill]||0;
+    d.querySelectorAll("button").forEach(b=>{b.setAttribute("data-on", (+b.dataset.v<=v)?v:0);});
+  });
+}
+
+/* readiness math */
+function layerReadiness(L){
+  let got=0,max=0;
+  L.skills.forEach(s=>{max+=s.w*3;got+=(state.ratings[s.id]||0)*s.w;});
+  return max?Math.round(got/max*100):0;
+}
+function overallReadiness(){
+  // fresher target weights foundation + core heavily, gen/ops lighter
+  const lw={found:1.3,core:1.3,gen:0.7,ops:0.7};
+  let got=0,max=0;
+  layers.forEach(L=>{L.skills.forEach(s=>{const w=s.w*lw[L.id];max+=w*3;got+=(state.ratings[s.id]||0)*w;});});
+  return max?Math.round(got/max*100):0;
+}
+function pathScore(p){
+  let got=0,max=0;
+  for(const k in p.keys){const w=p.keys[k];max+=w*3;got+=(state.ratings[k]||0)*w;}
+  return max?Math.round(got/max*100):0;
+}
+
+function readLabelFor(p){
+  if(p===0)return["Not started","Rate your skills on the left to generate your personalized analysis."];
+  if(p<25)return["Getting started","Foundation first. Lock Python, SQL and core ML before reaching for GenAI."];
+  if(p<50)return["Building base","You're moving. Convert 'learning' skills to 'confident' and start shipping Project 1."];
+  if(p<70)return["Approaching ready","Close. A couple of deployed projects and the deployment layer will get you interview-ready."];
+  if(p<88)return["Interview-ready","Strong for fresher roles. Polish a deployment + GenAI project and start applying."];
+  return["Job-ready","You're at the top of the fresher band. Apply broadly — Mumbai fintech + remote-Bengaluru."];
+}
+
+/* ring */
+function renderRing(p){
+  const r=44,c=2*Math.PI*r,off=c*(1-p/100);
+  document.getElementById("ring").innerHTML=`
+    <svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-label="Overall readiness ${p} percent">
+      <circle cx="52" cy="52" r="${r}" fill="none" stroke="var(--line)" stroke-width="9"/>
+      <circle cx="52" cy="52" r="${r}" fill="none" stroke="var(--indigo)" stroke-width="9" stroke-linecap="round"
+        stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 52 52)" style="transition:stroke-dashoffset .7s cubic-bezier(.2,.7,.2,1)"/>
+    </svg>
+    <div class="pct"><b>${p}<span style="font-size:14px">%</span></b><span>ready</span></div>`;
+}
+
+/* radar — 4 axes, one per layer */
+function renderRadar(){
+  const vals=layers.map(L=>layerReadiness(L));
+  const cx=110,cy=104,R=78,N=4;
+  const ang=i=>(-90+ i*360/N)*Math.PI/180;
+  const pt=(i,rad)=>[cx+Math.cos(ang(i))*rad, cy+Math.sin(ang(i))*rad];
+  let grid="";
+  [0.25,0.5,0.75,1].forEach(g=>{
+    let pts=[];for(let i=0;i<N;i++){const[x,y]=pt(i,R*g);pts.push(x+","+y);}
+    grid+=`<polygon points="${pts.join(" ")}" fill="none" stroke="var(--line)" stroke-width="1"/>`;
+  });
+  let axes="",labels="";
+  for(let i=0;i<N;i++){
+    const[x,y]=pt(i,R);axes+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`;
+    const[lx,ly]=pt(i,R+16);
+    const anchor=Math.abs(lx-cx)<5?"middle":(lx>cx?"start":"end");
+    labels+=`<text x="${lx}" y="${ly+3}" font-size="10" font-family="JetBrains Mono" fill="var(--ink-3)" text-anchor="${anchor}">${layers[i].no}</text>`;
+  }
+  let dpts=[];for(let i=0;i<N;i++){const[x,y]=pt(i,R*(vals[i]/100));dpts.push(x+","+y);}
+  const shape=`<polygon points="${dpts.join(" ")}" fill="rgba(58,46,171,.16)" stroke="var(--indigo)" stroke-width="2"/>`;
+  let dots="";for(let i=0;i<N;i++){const[x,y]=pt(i,R*(vals[i]/100));dots+=`<circle cx="${x}" cy="${y}" r="3" fill="var(--indigo)"/>`;}
+  document.getElementById("radarBox").innerHTML=`<svg width="220" height="208" viewBox="0 0 220 208" role="img" aria-label="Readiness radar across four skill layers">${grid}${axes}${shape}${dots}${labels}</svg>`;
+}
+
+function renderLayerBars(){
+  document.getElementById("layerBars").innerHTML=layers.map(L=>{
+    const p=layerReadiness(L);
+    return `<div class="lbar"><span class="lb-name">${L.no} ${L.title}</span><div class="lb-track"><div class="lb-fill" style="width:${p}%"></div></div><span class="lb-pct">${p}%</span></div>`;
+  }).join("");
+}
+
+function renderGaps(){
+  // gaps = high-weight skills with low rating, in foundation/core/key-gen first
+  const lw={found:3,core:3,gen:1.4,ops:1.4};
+  const scored=allSkills.map(s=>({s,deficit:(3-(state.ratings[s.id]||0))*s.w*lw[s.layer]}))
+    .filter(o=>o.deficit>0).sort((a,b)=>b.deficit-a.deficit).slice(0,4);
+  const el=document.getElementById("gapList");
+  if(scored.length===0){el.innerHTML=`<div class="gap-empty">◆ No major gaps — you're job-ready across the board. Time to apply.</div>`;return;}
+  el.innerHTML=scored.map((o,i)=>`
+    <div class="gap-item">
+      <div class="gap-rank">${i+1}</div>
+      <div class="gap-body"><div class="gn">${o.s.n} <span style="color:var(--ink-3);font-weight:400;font-size:11px" class="mono">${o.s.layerTitle}</span></div>
+      <div class="ga">${gapAction[o.s.id]||""}</div>
+      ${(resources[o.s.id]||[]).length?`<div class="res-links">${(resources[o.s.id]||[]).map(r=>`<a href="${r.u}" target="_blank" rel="noopener">${r.l}</a>`).join("")}</div>`:""}</div>
+    </div>`).join("");
+}
+
+function renderPathFit(){
+  const scored=paths.map(p=>({p,score:pathScore(p)}));
+  const lead=Math.max(...scored.map(o=>o.score));
+  document.getElementById("pathFit").innerHTML=scored.map(o=>`
+    <div class="pf ${(o.score===lead&&lead>0)?'lead':''}">
+      ${(o.score===lead&&lead>0)?'<span class="pf-tag">best fit</span>':''}
+      <div class="pf-name">${o.p.name}</div>
+      <div class="pf-score">${o.score}<small>%</small></div>
+      <div class="pf-note">${o.p.note}</div>
+    </div>`).join("");
+}
+
+function compute(){
+  const p=overallReadiness();
+  renderRing(p);renderRadar();renderLayerBars();renderGaps();renderPathFit();
+  const[lab,note]=readLabelFor(p);
+  document.getElementById("readLabel").textContent=lab;
+  document.getElementById("readNote").textContent=note;
+  document.getElementById("hdrPct").textContent=p+"%";
+}
+
+/* =================== SALARY =================== */
+let curCity="blr",curExp="fresher",colAdj=false;
+function renderSalary(){
+  const s=salary[curCity],r=s[curExp].slice();
+  let a=r[0],b=r[1],suffix="LPA",note="annual total compensation (LPA)";
+  if(colAdj){const f=1/s.col;a=Math.round(a*f);b=Math.round(b*f);note="cost-of-living adjusted · purchasing power vs Bengaluru";}
+  document.getElementById("rangeOut").innerHTML=`₹${a}–${b} <small>${suffix}</small>`;
+  document.getElementById("ctxRole").textContent=roleLabel[curExp];
+  document.getElementById("ctxCity").textContent=s.label;
+  const left=(a/MAX)*100,width=((b-a)/MAX)*100;
+  const bf=document.getElementById("barFill");bf.style.left=Math.min(left,100)+"%";bf.style.width=Math.min(width,100-left)+"%";
+  document.getElementById("leverOut").textContent=levers[curExp];
+  document.getElementById("edgeOut").textContent=s.edge;
+  document.getElementById("axisLabel").textContent=note;
+}
+function bindSeg(id,attr,setter){
+  document.querySelectorAll("#"+id+" button").forEach(b=>{
+    b.addEventListener("click",()=>{
+      document.querySelectorAll("#"+id+" button").forEach(x=>x.setAttribute("aria-pressed","false"));
+      b.setAttribute("aria-pressed","true");setter(b.dataset[attr]);renderSalary();
+    });
+  });
+}
+bindSeg("citySeg","city",v=>curCity=v);
+bindSeg("expSeg","exp",v=>curExp=v);
+document.getElementById("colToggle").addEventListener("change",e=>{colAdj=e.target.checked;renderSalary();});
+
+/* =================== CITIES =================== */
+const maxShare=Math.max(...cities.map(c=>c.share));
+document.getElementById("cityRows").innerHTML=cities.map(c=>`
+  <tr><td class="city">${c.name}${c.pin?`<span class="pin">${c.pin}</span>`:""}</td>
+  <td><span class="minibar" style="width:${(c.share/maxShare)*80}px"></span><span class="mono">${c.share}%</span></td>
+  <td class="mono" style="color:var(--ink-2)">${c.sal}</td><td>${c.basis}</td></tr>`).join("");
+
+/* =================== SKILLS REFERENCE =================== */
+document.getElementById("skillLayers").innerHTML=layers.map((L,i)=>`
+  <div class="skill-layer">
+    <div class="layer-head" role="button" tabindex="0" aria-expanded="${i<2?'true':'false'}">
+      <span class="lh-no">${L.no}</span><h4>${L.title}</h4><span class="lh-meta">${L.meta}</span><span class="chev">▼</span>
+    </div>
+    <div class="layer-body">
+      <div class="skill-grid">
+        ${L.skills.map(s=>`<div class="skill"><div class="st"><span class="sname">${s.n}</span>
+          <span class="demand" title="demand ${s.dem}/5">${[1,2,3,4,5].map(k=>`<i class="${k<=s.dem?'on':''}"></i>`).join("")}</span></div>
+          <div class="sdesc">${s.d}</div></div>`).join("")}
+      </div>
+    </div>
+  </div>`).join("");
+document.querySelectorAll(".layer-head").forEach(h=>{
+  const t=()=>{const o=h.getAttribute("aria-expanded")==="true";h.setAttribute("aria-expanded",o?"false":"true");};
+  h.addEventListener("click",t);
+  h.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();t();}});
+});
+
+/* =================== PROJECTS =================== */
+function renderProjects(){
+  document.getElementById("projGrid").innerHTML=projects.map(p=>{
+    const done=!!state.projects[p.id];
+    return `<div class="proj ${done?'complete':''}" data-pid="${p.id}">
+      <span class="mtag m-${p.m}">${p.mlab}</span>
+      <div class="proj-check"><span class="box">${done?'✓':''}</span><span class="pno">${p.no}</span></div>
+      <h4>${p.t}</h4><p>${p.d}</p>
+      <div class="stack">${p.stack.map(s=>`<span>${s}</span>`).join("")}</div>
+    </div>`;
+  }).join("");
+  document.querySelectorAll(".proj .proj-check").forEach(c=>{
+    c.addEventListener("click",()=>{const pid=c.closest(".proj").dataset.pid;state.projects[pid]=!state.projects[pid];renderProjects();save();});
+  });
+  const done=projects.filter(p=>state.projects[p.id]).length;
+  document.getElementById("projTally").textContent=`shipped ${done} / ${projects.length} · `+(done>=3?"you have the canonical trio — start applying":"aim for 3 deployed projects");
+}
+
+/* =================== ROADMAP =================== */
+function renderSteps(){
+  document.getElementById("roadSteps").innerHTML=steps.map(s=>{
+    const done=!!state.steps[s.id];
+    return `<div class="step ${done?'done':''}" data-sid="${s.id}">
+      <div class="node" role="button" tabindex="0" aria-label="${s.t} ${done?'done':'not done'}">${done?'✓':s.n}</div>
+      <div class="sc"><h4>${s.t} <span class="when">${s.when}</span></h4><p>${s.d}</p>
+      <div class="deliver">◆ deliverable · ${s.deliver}</div></div>
+    </div>`;
+  }).join("");
+  document.querySelectorAll(".step .node").forEach(n=>{
+    const tog=()=>{const sid=n.closest(".step").dataset.sid;state.steps[sid]=!state.steps[sid];renderSteps();save();};
+    n.addEventListener("click",tog);
+    n.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tog();}});
+  });
+}
+
+/* =================== EXPORT =================== */
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.arcTo(x+w,y,x+w,y+r,r);ctx.lineTo(x+w,y+h-r);ctx.arcTo(x+w,y+h,x+w-r,y+h,r);ctx.lineTo(x+r,y+h);ctx.arcTo(x,y+h,x,y+h-r,r);ctx.lineTo(x,y+r);ctx.arcTo(x,y,x+r,y,r);ctx.closePath();}
+
+async function exportSnapshot(){
+  await document.fonts.ready;
+  const W=640,H=760,SC=2;
+  const cv=document.createElement("canvas");cv.width=W*SC;cv.height=H*SC;
+  const c=cv.getContext("2d");c.scale(SC,SC);
+
+  // background
+  c.fillStyle="#FBFAF7";c.fillRect(0,0,W,H);
+
+  // header strip
+  c.fillStyle="#3A2EAB";c.fillRect(0,0,W,60);
+  c.fillStyle="#fff";c.font='600 15px "Space Grotesk",sans-serif';c.fillText("AI/ML Career Hub · Readiness Snapshot",24,36);
+  c.fillStyle="#A99CF5";c.font='500 11px "JetBrains Mono",monospace';
+  c.fillText("India 2026 · "+new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}),24,52);
+
+  // big readiness %
+  const p=overallReadiness();const[lab]=readLabelFor(p);
+  c.fillStyle="#16150F";c.font='700 80px "Space Grotesk",sans-serif';c.textAlign="center";c.fillText(p+"%",W/2,162);
+  c.fillStyle="#3A2EAB";c.font='500 13px "JetBrains Mono",monospace';c.fillText("OVERALL READINESS · FRESHER TARGET",W/2,185);
+  c.fillStyle="#56544B";c.font='500 13px "Inter",sans-serif';c.fillText(lab,W/2,207);
+  c.textAlign="left";
+
+  // layer bars
+  let y=240;
+  c.fillStyle="#8A887C";c.font='500 10px "JetBrains Mono",monospace';c.fillText("SKILL LAYER BREAKDOWN",24,y);y+=16;
+  const BX=164,BW=W-BX-72;
+  layers.forEach(L=>{
+    const pct=layerReadiness(L);
+    c.fillStyle="#56544B";c.font='500 12px "JetBrains Mono",monospace';c.fillText(L.no+" "+L.title,24,y+14);
+    c.fillStyle="#E7E4DA";roundRect(c,BX,y+5,BW,10,5);c.fill();
+    if(pct>0){c.fillStyle="#3A2EAB";roundRect(c,BX,y+5,BW*pct/100,10,5);c.fill();}
+    c.fillStyle="#56544B";c.font='500 11px "JetBrains Mono",monospace';c.textAlign="right";c.fillText(pct+"%",W-24,y+15);c.textAlign="left";
+    y+=32;
+  });
+
+  // path fit
+  y+=14;c.fillStyle="#8A887C";c.font='500 10px "JetBrains Mono",monospace';c.fillText("PATH FIT",24,y);y+=16;
+  const pscored=paths.map(ph=>({ph,score:pathScore(ph)}));const lead=Math.max(...pscored.map(o=>o.score));
+  const CW=Math.floor((W-48-16)/3);
+  pscored.forEach((o,i)=>{
+    const px=24+i*(CW+8),isLead=o.score===lead&&lead>0;
+    c.fillStyle=isLead?"#ECEAFB":"#F6F4EE";roundRect(c,px,y,CW,72,8);c.fill();
+    if(isLead){c.strokeStyle="#3A2EAB";c.lineWidth=1.5;roundRect(c,px,y,CW,72,8);c.stroke();}
+    c.fillStyle="#16150F";c.font='600 24px "Space Grotesk",sans-serif';c.textAlign="center";c.fillText(o.score+"%",px+CW/2,y+34);
+    c.fillStyle="#56544B";c.font='500 10px "Space Grotesk",sans-serif';c.fillText(o.ph.name,px+CW/2,y+54);
+    if(isLead){c.fillStyle="#3A2EAB";c.font='500 9px "JetBrains Mono",monospace';c.fillText("BEST FIT",px+CW/2,y+68);}
+    c.textAlign="left";
+  });
+  y+=90;
+
+  // top gaps
+  const lw2={found:3,core:3,gen:1.4,ops:1.4};
+  const gaps=allSkills.map(s=>({s,deficit:(3-(state.ratings[s.id]||0))*s.w*lw2[s.layer]}))
+    .filter(o=>o.deficit>0).sort((a,b)=>b.deficit-a.deficit).slice(0,3);
+  if(gaps.length){
+    c.fillStyle="#8A887C";c.font='500 10px "JetBrains Mono",monospace';c.fillText("TOP GAPS TO CLOSE",24,y);y+=16;
+    gaps.forEach((o,i)=>{
+      c.fillStyle="#FBE7EC";roundRect(c,24,y,24,24,6);c.fill();
+      c.fillStyle="#B23A56";c.font='700 12px "JetBrains Mono",monospace';c.textAlign="center";c.fillText(i+1,36,y+16);c.textAlign="left";
+      c.fillStyle="#16150F";c.font='600 13px "Space Grotesk",sans-serif';c.fillText(o.s.n,58,y+12);
+      c.fillStyle="#56544B";c.font='400 11px "Inter",sans-serif';
+      const act=gapAction[o.s.id]||"";c.fillText(act.length>62?act.slice(0,59)+"…":act,58,y+27);
+      y+=42;
+    });
+  }
+
+  // footer rule + attribution
+  c.fillStyle="#E7E4DA";c.fillRect(24,H-38,W-48,1);
+  c.fillStyle="#8A887C";c.font='400 10px "JetBrains Mono",monospace';
+  c.fillText("Generated "+new Date().toISOString().slice(0,10)+" · AI/ML Career Hub · India 2026",24,H-20);
+
+  const a=document.createElement("a");
+  a.download="aiml-readiness-"+new Date().toISOString().slice(0,10)+".png";
+  a.href=cv.toDataURL("image/png");a.click();
+}
+
+/* =================== RESET =================== */
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  if(confirm("Reset your skill ratings? Project and roadmap progress stay.")){
+    state.ratings={};paintDots();compute();save();
+  }
+});
+document.getElementById("exportBtn").addEventListener("click",exportSnapshot);
+
+/* =================== SCROLL UI =================== */
+const navLinks=[...document.querySelectorAll("#nav a")];
+const secIds=navLinks.map(a=>a.getAttribute("href").slice(1));
+function onScroll(){
+  const h=document.documentElement;
+  document.getElementById("scrollbar").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
+  let cur=secIds[0];
+  secIds.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<140)cur=id;});
+  navLinks.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+cur));
+}
+window.addEventListener("scroll",onScroll,{passive:true});
+
+/* =================== INIT =================== */
+renderRateGroups();compute();renderSalary();renderProjects();renderSteps();onScroll();
+</script>
+</body>
+</html>

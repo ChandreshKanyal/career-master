@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Replaceability Index — AI & the Future of Work, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --paper: #F6F3EC;
+    --paper-2: #EFEBE0;
+    --ink: #0E1419;
+    --ink-soft: #2A2F38;
+    --muted: #5A6473;
+    --rule: #D9D2C2;
+    --rule-soft: #E6E0D0;
+    --accent: #1B3A5C;          /* editorial deep blue */
+    --safe: #2E7D6B;            /* low-risk teal */
+    --watch: #C99A3B;           /* mid-risk ochre */
+    --risk: #B23A3A;            /* high-risk crimson */
+    --highlight: #F2EAB8;       /* signature ribbon */
+    --shadow: 0 1px 0 rgba(14,20,25,0.06);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- LAYOUT ---------- */
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+  @media (max-width: 720px) { .wrap { padding: 0 18px; } }
+
+  /* ---------- TOP BAR ---------- */
+  .topbar {
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(6px);
+  }
+  .topbar-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 0; gap: 24px;
+  }
+  .brand {
+    font-family: 'Fraunces', serif;
+    font-weight: 600; font-size: 18px;
+    letter-spacing: -0.01em;
+  }
+  .brand span { color: var(--accent); }
+  .topnav { display: flex; gap: 22px; font-size: 13px; color: var(--muted); }
+  .topnav a { color: var(--muted); text-decoration: none; }
+  .topnav a:hover { color: var(--ink); }
+  @media (max-width: 820px) { .topnav { display: none; } }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    padding: 72px 0 56px;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 22px;
+  }
+  .eyebrow .dot {
+    display: inline-block; width: 6px; height: 6px; background: var(--risk);
+    border-radius: 50%; margin-right: 8px; vertical-align: middle;
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; } 50% { opacity: 0.35; }
+  }
+  h1.title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(40px, 6.5vw, 78px);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    margin: 0 0 28px;
+    max-width: 14ch;
+  }
+  h1.title em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent);
+  }
+  .deck {
+    font-size: clamp(17px, 1.6vw, 20px);
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 62ch;
+    margin: 0 0 36px;
+  }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 28px;
+    font-size: 12px; font-family: 'JetBrains Mono', monospace;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+  }
+  .hero-meta strong { color: var(--ink); font-weight: 500; }
+
+  /* ---------- KEY STATS ---------- */
+  .keystats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin-top: 0;
+  }
+  .keystats > div {
+    padding: 34px 28px;
+    border-right: 1px solid var(--rule);
+  }
+  .keystats > div:last-child { border-right: none; }
+  .kfig {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(36px, 4vw, 54px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+  .kfig .unit {
+    font-size: 0.5em; color: var(--muted); margin-left: 4px;
+    font-family: 'Inter', sans-serif; letter-spacing: 0;
+  }
+  .klabel {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+  .ksrc { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); margin-top: 8px; letter-spacing: 0.04em; }
+  @media (max-width: 820px) {
+    .keystats { grid-template-columns: repeat(2, 1fr); }
+    .keystats > div:nth-child(2) { border-right: none; }
+    .keystats > div:nth-child(1), .keystats > div:nth-child(2) { border-bottom: 1px solid var(--rule); }
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section.chapter { padding: 84px 0 24px; border-bottom: 1px solid var(--rule); }
+  .chapter-head {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 32px;
+    margin-bottom: 40px;
+  }
+  .chapter-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.2em;
+    color: var(--accent);
+    padding-top: 14px;
+    border-top: 2px solid var(--accent);
+    align-self: start;
+  }
+  .chapter-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(28px, 3.4vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px;
+    max-width: 22ch;
+  }
+  .chapter-intro {
+    font-size: 17px; color: var(--ink-soft); max-width: 64ch;
+  }
+  @media (max-width: 720px) {
+    .chapter-head { grid-template-columns: 1fr; gap: 12px; }
+    .chapter-num { padding-top: 8px; }
+  }
+
+  /* ---------- CONTROLS ---------- */
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+    margin: 28px 0 20px;
+    padding: 16px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+  }
+  .controls label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-right: 6px;
+  }
+  .controls select, .controls input[type="search"] {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    padding: 7px 10px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 0;
+    min-width: 140px;
+  }
+  .controls input[type="search"] { min-width: 220px; }
+  .controls select:focus, .controls input:focus {
+    outline: 1px solid var(--accent); outline-offset: 1px;
+  }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px;
+    font-size: 11px; font-family: 'JetBrains Mono', monospace;
+    border: 1px solid var(--rule); background: var(--paper);
+    cursor: pointer; letter-spacing: 0.04em;
+    transition: all 0.15s;
+  }
+  .chip:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .chip.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  /* ---------- RANKING TABLE ---------- */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--rule); background: var(--paper); }
+  table.rank {
+    width: 100%; border-collapse: collapse; font-size: 13px; min-width: 880px;
+  }
+  table.rank thead th {
+    text-align: left; padding: 14px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); font-weight: 500;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper-2);
+    cursor: pointer; user-select: none;
+    position: sticky; top: 0;
+  }
+  table.rank thead th:hover { color: var(--ink); }
+  table.rank thead th.sorted::after { content: " ▾"; color: var(--accent); }
+  table.rank thead th.sorted.asc::after { content: " ▴"; }
+  table.rank tbody tr {
+    border-bottom: 1px solid var(--rule-soft);
+    cursor: pointer; transition: background 0.1s;
+  }
+  table.rank tbody tr:hover { background: var(--paper-2); }
+  table.rank tbody tr.expanded { background: var(--highlight); }
+  table.rank tbody tr.expanded:hover { background: var(--highlight); }
+  table.rank td { padding: 14px 14px; vertical-align: middle; }
+  td.role { font-weight: 500; }
+  td.sector {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.08em;
+    color: var(--muted); text-transform: uppercase;
+  }
+
+  /* ---------- HEAT BAR ---------- */
+  .heatbar {
+    display: inline-flex; align-items: center; gap: 10px;
+    width: 160px;
+  }
+  .heatbar .track {
+    flex: 1; height: 6px; background: var(--rule);
+    position: relative; overflow: hidden;
+  }
+  .heatbar .fill { height: 100%; }
+  .heatbar .val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; font-weight: 500; min-width: 28px; text-align: right;
+  }
+  .badge {
+    display: inline-block; padding: 2px 8px;
+    font-size: 10px; font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    border: 1px solid;
+  }
+  .badge-safe { color: var(--safe); border-color: var(--safe); }
+  .badge-watch { color: var(--watch); border-color: var(--watch); }
+  .badge-risk { color: var(--risk); border-color: var(--risk); }
+  .badge-critical { color: #fff; background: var(--risk); border-color: var(--risk); }
+
+  /* ---------- DETAIL DRAWER (inline expansion) ---------- */
+  tr.detail { display: none; background: var(--highlight) !important; }
+  tr.detail.show { display: table-row; }
+  tr.detail td { padding: 0; }
+  .detail-inner {
+    padding: 28px 32px 34px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 36px;
+  }
+  @media (max-width: 720px) { .detail-inner { grid-template-columns: 1fr; gap: 20px; padding: 20px; } }
+  .detail-inner h4 {
+    font-family: 'Fraunces', serif; font-weight: 500;
+    font-size: 22px; margin: 0 0 8px; letter-spacing: -0.01em;
+  }
+  .detail-inner p { margin: 0 0 14px; font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
+  .detail-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+  .detail-stat {
+    background: var(--paper); padding: 12px 14px; border: 1px solid var(--rule);
+  }
+  .detail-stat .l { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+  .detail-stat .v { font-family: 'Fraunces', serif; font-size: 22px; margin-top: 4px; letter-spacing: -0.01em; }
+  .detail-tag {
+    display: inline-block; margin-right: 6px; margin-bottom: 6px;
+    padding: 4px 9px; font-size: 11px;
+    background: var(--paper); border: 1px solid var(--ink);
+    font-family: 'JetBrains Mono', monospace; letter-spacing: 0.04em;
+  }
+
+  /* ---------- CHARTS ---------- */
+  .chart-block {
+    margin: 28px 0; padding: 24px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+  }
+  .chart-block.dark {
+    background: var(--ink); color: var(--paper);
+  }
+  .chart-block.dark .chart-title { color: var(--paper); }
+  .chart-block.dark .chart-sub { color: rgba(246,243,236,0.6); }
+  .chart-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px; font-weight: 500;
+    letter-spacing: -0.01em; margin: 0 0 6px;
+  }
+  .chart-sub { font-size: 13px; color: var(--muted); margin: 0 0 22px; }
+  .chart-canvas-wrap { position: relative; height: 420px; }
+  @media (max-width: 720px) { .chart-canvas-wrap { height: 320px; } }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline {
+    margin: 20px 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--rule);
+  }
+  .tl-col {
+    padding: 28px 24px;
+    border-right: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .tl-col:last-child { border-right: none; }
+  .tl-head {
+    display: flex; align-items: baseline; gap: 10px;
+    margin-bottom: 18px; padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .tl-year {
+    font-family: 'Fraunces', serif; font-size: 36px;
+    letter-spacing: -0.02em; line-height: 1;
+  }
+  .tl-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .tl-list { list-style: none; padding: 0; margin: 0; }
+  .tl-list li {
+    font-size: 13px; line-height: 1.5;
+    padding: 10px 0; border-bottom: 1px dashed var(--rule-soft);
+    display: grid; grid-template-columns: 1fr auto; gap: 12px;
+  }
+  .tl-list li:last-child { border-bottom: none; }
+  .tl-list .who { font-weight: 500; }
+  .tl-list .pct {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--risk);
+  }
+  .tl-list .pct.safe { color: var(--safe); }
+  @media (max-width: 720px) {
+    .timeline { grid-template-columns: 1fr; }
+    .tl-col { border-right: none; border-bottom: 1px solid var(--rule); }
+  }
+
+  /* ---------- REGIONS ---------- */
+  .region-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    border: 1px solid var(--rule); margin: 20px 0;
+  }
+  .region {
+    padding: 28px; border-right: 1px solid var(--rule);
+  }
+  .region:last-child { border-right: none; }
+  .region h4 {
+    font-family: 'Fraunces', serif; font-size: 22px;
+    font-weight: 500; margin: 0 0 6px;
+  }
+  .region .exposure {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 16px;
+  }
+  .region .exposure b { color: var(--ink); font-size: 14px; }
+  .region p { font-size: 13px; line-height: 1.6; color: var(--ink-soft); }
+  .region ul { list-style: none; padding: 0; margin: 10px 0 0; font-size: 13px; }
+  .region ul li { padding: 5px 0; border-bottom: 1px dashed var(--rule-soft); }
+  .region ul li:last-child { border-bottom: none; }
+  @media (max-width: 820px) {
+    .region-grid { grid-template-columns: 1fr; }
+    .region { border-right: none; border-bottom: 1px solid var(--rule); }
+  }
+
+  /* ---------- RESKILL CARDS ---------- */
+  .reskill-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 0;
+    border: 1px solid var(--rule); margin: 24px 0;
+  }
+  .reskill {
+    padding: 28px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  }
+  .reskill:nth-child(2n) { border-right: none; }
+  .reskill:nth-last-child(-n+2) { border-bottom: none; }
+  .reskill .from-to {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.06em; color: var(--muted);
+    margin-bottom: 8px; display: flex; align-items: center; gap: 8px;
+  }
+  .reskill .from-to .arrow { color: var(--accent); }
+  .reskill h4 {
+    font-family: 'Fraunces', serif; font-size: 20px;
+    font-weight: 500; margin: 0 0 10px; letter-spacing: -0.01em;
+  }
+  .reskill p { font-size: 13px; color: var(--ink-soft); line-height: 1.6; margin: 0 0 12px; }
+  .reskill .skills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .reskill .skills span {
+    background: var(--paper-2); padding: 3px 8px; font-size: 11px;
+    font-family: 'JetBrains Mono', monospace; letter-spacing: 0.03em;
+  }
+  @media (max-width: 720px) {
+    .reskill-grid { grid-template-columns: 1fr; }
+    .reskill { border-right: none; }
+    .reskill:nth-last-child(-n+2) { border-bottom: 1px solid var(--rule); }
+    .reskill:last-child { border-bottom: none; }
+  }
+
+  /* ---------- PULLQUOTE ---------- */
+  .pullquote {
+    margin: 36px 0; padding: 36px 40px;
+    background: var(--ink); color: var(--paper);
+    position: relative;
+  }
+  .pullquote .qmark {
+    font-family: 'Fraunces', serif; font-size: 88px;
+    line-height: 0.6; color: var(--accent);
+    position: absolute; top: 28px; left: 24px;
+    opacity: 0.5;
+  }
+  .pullquote blockquote {
+    margin: 0 0 0 60px;
+    font-family: 'Fraunces', serif;
+    font-size: clamp(20px, 2.2vw, 28px);
+    font-weight: 300;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+  .pullquote blockquote em { font-style: italic; color: var(--highlight); }
+  .pullquote cite {
+    display: block; margin: 16px 0 0 60px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(246,243,236,0.6); font-style: normal;
+  }
+
+  /* ---------- SCATTER ---------- */
+  .scatter-wrap {
+    background: var(--ink); color: var(--paper);
+    padding: 32px; border: 1px solid var(--ink);
+    margin: 28px 0;
+  }
+  .scatter-wrap .chart-title { color: var(--paper); }
+  .scatter-wrap .chart-sub { color: rgba(246,243,236,0.55); }
+  .scatter-legend {
+    display: flex; flex-wrap: wrap; gap: 14px;
+    margin-top: 16px; font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.06em;
+  }
+  .scatter-legend span {
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .scatter-legend i {
+    display: inline-block; width: 10px; height: 10px;
+    border-radius: 50%; font-style: normal;
+  }
+
+  /* ---------- SOURCES ---------- */
+  .sources-list {
+    column-count: 2; column-gap: 32px;
+    font-size: 13px;
+  }
+  .sources-list .src {
+    break-inside: avoid;
+    padding: 14px 0; border-bottom: 1px solid var(--rule-soft);
+  }
+  .sources-list .src-org {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .sources-list .src-title { font-weight: 500; }
+  .sources-list .src-date { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  @media (max-width: 720px) { .sources-list { column-count: 1; } }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    padding: 56px 0 80px;
+    border-top: 1px solid var(--rule);
+    color: var(--muted); font-size: 13px;
+  }
+  footer .foot-title {
+    font-family: 'Fraunces', serif; font-size: 22px;
+    color: var(--ink); margin: 0 0 8px;
+  }
+
+  /* small helpers */
+  .row { display: grid; grid-template-columns: 2fr 1fr; gap: 36px; align-items: start; }
+  @media (max-width: 820px) { .row { grid-template-columns: 1fr; } }
+  .note {
+    font-size: 12px; color: var(--muted);
+    border-left: 2px solid var(--accent); padding: 6px 0 6px 14px;
+    margin: 18px 0;
+  }
+  .empty-state {
+    padding: 40px; text-align: center; color: var(--muted);
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOPBAR ============ -->
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">The Replaceability <span>Index</span></div>
+    <nav class="topnav">
+      <a href="#picture">Big Picture</a>
+      <a href="#rankings">Rankings</a>
+      <a href="#quadrant">Quadrant</a>
+      <a href="#tech">Tech Deep-Dive</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#regions">Regions</a>
+      <a href="#reskill">Reskill</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span>Research Report · June 2026 · v1.0</div>
+    <h1 class="title">Which jobs survive the <em>agentic</em> decade?</h1>
+    <p class="deck">
+          An interactive synthesis of where artificial intelligence is shifting the labor market — across 98 occupations, 13 sectors, and three time horizons. Built from McKinsey Global Institute, the World Economic Forum, the OECD, the U.S. Bureau of Labor Statistics, Goldman Sachs Research, and Anthropic's own Economic Index.
+    </p>
+    <div class="hero-meta">
+      <div>Occupations analyzed · <strong>98</strong></div>
+      <div>Sectors · <strong>13</strong></div>
+      <div>Primary sources · <strong>11</strong></div>
+      <div>Coverage · <strong>Global, with U.S. focus</strong></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ KEY STATS ============ -->
+<div class="wrap" style="padding: 0;">
+  <div class="keystats">
+    <div>
+      <div class="kfig">92<span class="unit">M</span></div>
+      <div class="klabel">jobs projected to be displaced by 2030 — offset by 170M new roles, for a net <b>+78M</b>.</div>
+      <div class="ksrc">WEF · Future of Jobs 2025</div>
+    </div>
+    <div>
+      <div class="kfig">57<span class="unit">%</span></div>
+      <div class="klabel">of U.S. work <i>hours</i> are technically automatable with today's AI — though far fewer jobs disappear outright.</div>
+      <div class="ksrc">McKinsey MGI · Nov 2025</div>
+    </div>
+    <div>
+      <div class="kfig">14<span class="unit">%</span></div>
+      <div class="klabel">drop in job-finding rates for U.S. workers aged 22–25 in high-exposure occupations since ChatGPT launched.</div>
+      <div class="ksrc">Anthropic Econ. Index · 2026</div>
+    </div>
+    <div>
+      <div class="kfig">39<span class="unit">%</span></div>
+      <div class="klabel">of every worker's core skill set is expected to be transformed or made obsolete by 2030.</div>
+      <div class="ksrc">WEF · Future of Jobs 2025</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CH 01 — BIG PICTURE ============ -->
+<section class="chapter" id="picture">
+  <div class="wrap">
+    <div class="chapter-head">
+      <div class="chapter-num">CH. 01 / SCOPE</div>
+      <div>
+        <h2 class="chapter-title">The story is task displacement, not job destruction.</h2>
+        <p class="chapter-intro">
+          The headline number — <b>40% of U.S. jobs contain a meaningful share of automatable tasks</b> — is not a forecast of layoffs. It is a forecast of <i>reshaping</i>. Most occupations will lose some tasks to AI and gain new ones; a smaller set will shrink in headcount; a smaller set still will effectively disappear. Three sources frame the picture below.
+        </p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="chart-block">
+        <h3 class="chart-title">Where the global workforce nets out by 2030</h3>
+        <p class="chart-sub">Source: WEF Future of Jobs 2025 · 1,000+ employers across 55 economies</p>
+        <div class="chart-canvas-wrap"><canvas id="netJobsChart"></canvas></div>
+      </div>
+      <div>
+        <h3 style="font-family:'Fraunces',serif;font-weight:500;font-size:22px;margin:0 0 12px;letter-spacing:-0.01em;">The three lenses</h3>
+        <p style="font-size:14px;line-height:1.6;color:var(--ink-soft);margin:0 0 14px;">
+          <b>Task exposure</b> measures how much of a job's work AI can technically do (McKinsey, Felten et al., Frey &amp; Osborne).
+        </p>
+        <p style="font-size:14px;line-height:1.6;color:var(--ink-soft);margin:0 0 14px;">
+          <b>Adoption</b> measures whether employers actually deploy AI for those tasks. It lags exposure by years.
+        </p>
+        <p style="font-size:14px;line-height:1.6;color:var(--ink-soft);margin:0;">
+          <b>Net displacement</b> is the only number that matters to workers — exposure minus what employers redirect into new tasks or roles.
+        </p>
+      </div>
+    </div>
+
+    <div class="chart-block">
+      <h3 class="chart-title">Sector-level automation potential of current tasks</h3>
+      <p class="chart-sub">Goldman Sachs &amp; McKinsey consensus · % of tasks within the sector that current AI could perform</p>
+      <div class="chart-canvas-wrap"><canvas id="sectorChart"></canvas></div>
+    </div>
+
+    <div class="pullquote">
+      <span class="qmark">"</span>
+      <blockquote>
+        Half of all U.S. work hours could already be automated. <em>Yet that does not mean half of all jobs would disappear</em> — many would change as specific tasks are automated, shifting what people do rather than eliminating the work itself.
+      </blockquote>
+      <cite>— McKinsey Global Institute, <i>Agents, Robots and Us</i>, November 2025</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CH 02 — RANKINGS ============ -->
+<section class="chapter" id="rankings">
+  <div class="wrap">
+    <div class="chapter-head">
+      <div class="chapter-num">CH. 02 / INDEX</div>
+      <div>
+        <h2 class="chapter-title">The Replaceability Index — 98 occupations, scored.</h2>
+        <p class="chapter-intro">
+          Each occupation is scored 0–100, where higher means more of its current task content can be automated by current-generation AI within a 5-year horizon. Scores synthesize Frey &amp; Osborne (Oxford), Goldman Sachs, McKinsey MGI, Felten et al. (OECD), Microsoft Research, the BLS, and Anthropic's Economic Index. <b>Click any row to expand</b> the analysis.
+        </p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <label>Sector</label>
+      <select id="filterSector">
+        <option value="all">All sectors</option>
+      </select>
+      <label>Risk</label>
+      <select id="filterRisk">
+        <option value="all">All levels</option>
+        <option value="critical">Critical (80+)</option>
+        <option value="risk">High (60–79)</option>
+        <option value="watch">Moderate (35–59)</option>
+        <option value="safe">Low (&lt; 35)</option>
+      </select>
+      <label>Search</label>
+      <input type="search" id="filterSearch" placeholder="e.g. nurse, programmer, paralegal…" />
+      <span style="flex:1"></span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:0.06em;">
+        <span id="rowCount">98</span> shown
+      </span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rank" id="rankTable">
+        <thead>
+          <tr>
+            <th data-sort="rank" style="width:48px;">#</th>
+            <th data-sort="role">Occupation</th>
+            <th data-sort="sector">Sector</th>
+            <th data-sort="score" class="sorted">Replaceability</th>
+            <th data-sort="salary">Median pay</th>
+            <th data-sort="growth">Growth '24–'34</th>
+            <th data-sort="horizon">Risk Level</th>
+            <th style="width:36px;"></th>
+          </tr>
+        </thead>
+        <tbody id="rankBody"></tbody>
+      </table>
+    </div>
+    <div class="note">
+      Replaceability is task-weighted, not headcount-weighted. A score of 80+ implies most tasks are automatable now; whether headcount actually falls depends on adoption, regulation, and how employers reorganize work. The BLS, for example, is already projecting decline for paralegals, customer service reps, and bookkeeping clerks — but only modest declines, not collapse.
+    </div>
+  </div>
+</section>
+
+<!-- ============ CH 03 — QUADRANT ============ -->
+<section class="chapter" id="quadrant">
+  <div class="wrap">
+    <div class="chapter-head">
+      <div class="chapter-num">CH. 03 / MAP</div>
+      <div>
+        <h2 class="chapter-title">Map: exposure versus headcount.</h2>
+        <p class="chapter-intro">
+          The chart below plots each occupation by its replaceability score (vertical) and U.S. employment (horizontal). Bubble color is sector. <b>Hover any point</b> for detail. The top-right quadrant — high replaceability, high headcount — is where the disruption lands hardest in absolute terms.
+        </p>
+      </div>
+    </div>
+
+    <div class="scatter-wrap">
+      <h3 class="chart-title">Replaceability vs. workforce size</h3>
+      <p class="chart-sub">Y-axis: replaceability score (0–100). X-axis: U.S. employment (log scale).</p>
+      <div class="chart-canvas-wrap" style="height:520px;"><canvas id="scatterChart"></canvas></div>
+      <div class="scatter-legend" id="scatterLegend"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CH 04 — TECH DEEP-DIVE ============ -->
+<section class="chapter" id="tech">
+  <div class="wrap">
+    <div class="chapter-head">
+      <div class="chapter-num">CH. 04 / SOFTWARE</div>
+      <div>
+        <h2 class="chapter-title">Inside computer science: every role is not the same role.</h2>
+        <p class="chapter-intro">
+          Coding accounts for <b>35% of all Claude.ai usage</b> (Anthropic, Feb 2026) and Microsoft, Salesforce, and Meta have publicly cited AI-driven productivity in scaling back hiring for entry-level engineers. But the same data shows senior engineers, architects, and ML/safety specialists in the strongest demand of the decade. The collapse is not of "software" — it is of <i>routine software</i>.
+        </p>
+      </div>
+    </div>
+
+    <div class="chart-block dark">
+      <h3 class="chart-title">CS role-by-role exposure within the same field</h3>
+      <p class="chart-sub">Replaceability score. Note the 60-point spread between entry-level testing and senior research/safety roles.</p>
+      <div class="chart-canvas-wrap"><canvas id="techChart"></canvas></div>
+    </div>
+
+    <div class="row" style="margin-top:32px;">
+      <div>
+        <h3 style="font-family:'Fraunces',serif;font-weight:500;font-size:24px;margin:0 0 12px;letter-spacing:-0.01em;">What the early data already shows</h3>
+        <p style="font-size:15px;line-height:1.65;color:var(--ink-soft);margin:0 0 14px;">
+          Unemployment among 20–30 year-olds in tech-exposed roles rose nearly <b>3 percentage points</b> between Jan 2025 and early 2026 — measurably above the same age cohort in other industries (Goldman Sachs, Aug 2025).
+        </p>
+        <p style="font-size:15px;line-height:1.65;color:var(--ink-soft);margin:0 0 14px;">
+          Yet the BLS still projects <b>15–17% growth</b> in software developer employment through 2034, with ~317,000 annual openings across all computer occupations. Two things are simultaneously true: junior coding work is contracting and the senior side is growing.
+        </p>
+        <p style="font-size:15px;line-height:1.65;color:var(--ink-soft);margin:0;">
+          The fastest-growing roles in the field, per WEF 2025, are <b>AI &amp; ML specialists</b>, <b>big data / data engineers</b>, <b>fintech engineers</b>, <b>security specialists</b>, and <b>software architects</b>. The fastest-shrinking is the generic "computer programmer."
+        </p>
+      </div>
+      <div class="chart-block" style="margin:0;">
+        <h3 class="chart-title" style="font-size:18px;">Top-paying AI roles, 2026</h3>
+        <p class="chart-sub">Median total comp · U.S. · Levels.fyi &amp; BLS</p>
+        <ul style="list-style:none;padding:0;margin:0;font-size:13px;">
+          <li style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--rule-soft);"><span>ML Research Scientist (frontier lab)</span><b>$520K+</b></li>
+          <li style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--rule-soft);"><span>Staff ML Engineer (FAANG)</span><b>$457K</b></li>
+          <li style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--rule-soft);"><span>ML Engineer</span><b>$161K</b></li>
+          <li style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--rule-soft);"><span>NLP Engineer</span><b>$156K</b></li>
+          <li style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--rule-soft);"><span>GenAI / Applied AI Engineer</span><b>$150K</b></li>
+          <li style="display:flex;justify-content:space-between;padding:10px 0;"><span>Computer Vision Engineer</span><b>$127K</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CH 05 — TIMELINE ============ -->
+<section class="chapter" id="timeline">
+  <div class="wrap">
+    <div class="chapter-head">
+      <div class="chapter-num">CH. 05 / HORIZON</div>
+      <div>
+        <h2 class="chapter-title">Three horizons of disruption.</h2>
+        <p class="chapter-intro">
+          The same occupation can be safe today and exposed in five years. Below: which roles are reshaping in the near, medium, and long term, with the percentage of their task content that AI is projected to handle by the end of each window.
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-col">
+        <div class="tl-head"><div class="tl-year">'27</div><div class="tl-label">1 year — Already happening</div></div>
+        <ul class="tl-list">
+          <li><span class="who">Data-entry clerks</span><span class="pct">99%</span></li>
+          <li><span class="who">Telemarketers</span><span class="pct">95%</span></li>
+          <li><span class="who">Basic L1 customer support</span><span class="pct">85%</span></li>
+          <li><span class="who">Manual QA testers</span><span class="pct">80%</span></li>
+          <li><span class="who">Medical transcriptionists</span><span class="pct">99%</span></li>
+          <li><span class="who">Junior copywriters</span><span class="pct">70%</span></li>
+          <li><span class="who">Bookkeepers (basic)</span><span class="pct">75%</span></li>
+        </ul>
+      </div>
+      <div class="tl-col">
+        <div class="tl-head"><div class="tl-year">'30</div><div class="tl-label">5 years — Building wave</div></div>
+        <ul class="tl-list">
+          <li><span class="who">Paralegals &amp; legal assistants</span><span class="pct">65%</span></li>
+          <li><span class="who">Junior software engineers</span><span class="pct">55%</span></li>
+          <li><span class="who">Graphic designers (production)</span><span class="pct">60%</span></li>
+          <li><span class="who">Junior financial analysts</span><span class="pct">55%</span></li>
+          <li><span class="who">Tax preparers</span><span class="pct">60%</span></li>
+          <li><span class="who">Radiology (routine reads)</span><span class="pct">50%</span></li>
+          <li><span class="who">Translators (non-literary)</span><span class="pct">75%</span></li>
+        </ul>
+      </div>
+      <div class="tl-col">
+        <div class="tl-head"><div class="tl-year">'35</div><div class="tl-label">10 years — Long tail</div></div>
+        <ul class="tl-list">
+          <li><span class="who">Truck &amp; delivery drivers</span><span class="pct">45%</span></li>
+          <li><span class="who">Surgeons (assistive)</span><span class="pct safe">15%</span></li>
+          <li><span class="who">K–12 teachers</span><span class="pct safe">25%</span></li>
+          <li><span class="who">Therapists &amp; counselors</span><span class="pct safe">10%</span></li>
+          <li><span class="who">Skilled trades</span><span class="pct safe">8%</span></li>
+          <li><span class="who">Senior managers</span><span class="pct safe">20%</span></li>
+          <li><span class="who">AI safety researchers</span><span class="pct safe">5%</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="note">
+      Percentages reflect <i>task coverage</i>, not job loss. A 60% task-automation level for graphic designers typically means production work is automated and the role shifts toward art direction and creative strategy. Headcount in such roles tends to compress 15–35% over the horizon — not collapse.
+    </div>
+  </div>
+</section>
+
+<!-- ============ CH 06 — REGIONS ============ -->
+<section class="chapter" id="regions">
+  <div class="wrap">
+    <div class="chapter-head">
+      <div class="chapter-num">CH. 06 / GEOGRAPHY</div>
+      <div>
+        <h2 class="chapter-title">The map is not flat. AI's impact follows GDP.</h2>
+        <p class="chapter-intro">
+          IMF and OECD analyses converge: advanced economies have roughly <b>60% workforce exposure</b> to AI, emerging markets ~40%, and low-income countries ~26%. The exposure is highest where work is most cognitive — which means, for the first time in modern history, technology disruption disproportionately hits <i>high-wage</i> and <i>urban</i> workers.
+        </p>
+      </div>
+    </div>
+
+    <div class="region-grid">
+      <div class="region">
+        <h4>Advanced economies</h4>
+        <div class="exposure">Exposure · <b>~60%</b> of workforce</div>
+        <p>U.S., Western Europe, Japan, South Korea, Australia. High concentration of cognitive, knowledge-economy work. Highest urban-metro exposure: San Jose, San Francisco, Seattle, Austin, Boulder.</p>
+        <ul>
+          <li>Most at risk: white-collar entry-level</li>
+          <li>AI adoption in ICT firms: 57% (OECD avg)</li>
+          <li>Sweden ICT sector: 88% AI adoption</li>
+        </ul>
+      </div>
+      <div class="region">
+        <h4>Emerging markets</h4>
+        <div class="exposure">Exposure · <b>~40%</b> of workforce</div>
+        <p>India, Brazil, Mexico, China, much of Southeast Asia. Mixed cognitive/manual labor profile. India leads global GenAI training enrollment alongside the U.S.; Israel and Singapore top per-capita Claude usage.</p>
+        <ul>
+          <li>Most at risk: BPO &amp; outsourced support</li>
+          <li>Most resilient: services tied to local language &amp; trust</li>
+          <li>Net effect uncertain: could accelerate leap-frogging</li>
+        </ul>
+      </div>
+      <div class="region">
+        <h4>Low-income countries</h4>
+        <div class="exposure">Exposure · <b>~26%</b> of workforce</div>
+        <p>Sub-Saharan Africa, parts of South Asia. Less exposed in the short term because of agricultural/informal-sector employment, but also less positioned to capture the productivity gains from AI.</p>
+        <ul>
+          <li>Risk: widening global productivity gap</li>
+          <li>Workforce expanding while OECD workforces shrink</li>
+          <li>Driver of demand for global education exports</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="chart-block">
+      <h3 class="chart-title">AI adoption in firms · selected OECD countries (ICT sector, 2025)</h3>
+      <p class="chart-sub">% of ICT-sector firms using AI · Source: OECD</p>
+      <div class="chart-canvas-wrap"><canvas id="countryChart"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CH 07 — RESKILL ============ -->
+<section class="chapter" id="reskill">
+  <div class="wrap">
+    <div class="chapter-head">
+      <div class="chapter-num">CH. 07 / PIVOT</div>
+      <div>
+        <h2 class="chapter-title">Career pivots that actually map.</h2>
+        <p class="chapter-intro">
+          For workers in exposed occupations, the realistic move is rarely "learn to be an AI researcher." It is the adjacent move — taking the domain knowledge already accumulated and stepping toward a role that uses AI as leverage rather than competing with it. Eight high-yield pivots, drawn from WEF, McKinsey, and LinkedIn skills data.
+        </p>
+      </div>
+    </div>
+
+    <div class="reskill-grid">
+      <div class="reskill">
+        <div class="from-to">Paralegal <span class="arrow">→</span> Legal Operations / AI-Tooling Specialist</div>
+        <h4>Move from doing the document review to running the system that does it</h4>
+        <p>Law firms are deploying Harvey, CoCounsel and similar tools — and need humans who understand both legal workflow and AI tooling. Adjacent skill cost: low. Salary uplift: 30–60%.</p>
+        <div class="skills"><span>Legal-tech ops</span><span>Prompt design</span><span>Contract lifecycle</span><span>Risk review</span></div>
+      </div>
+      <div class="reskill">
+        <div class="from-to">Customer Service Rep <span class="arrow">→</span> CX Designer / Voice-of-Customer Analyst</div>
+        <h4>The phone work goes to AI; the strategy work needs a human who knows customers</h4>
+        <p>The 4.8% YoY decline in CS rep employment (BLS) is being offset by growth in CX design and customer-insight roles. Domain knowledge transfers directly.</p>
+        <div class="skills"><span>CX strategy</span><span>Journey mapping</span><span>Survey/NPS analytics</span><span>AI agent QA</span></div>
+      </div>
+      <div class="reskill">
+        <div class="from-to">Graphic Designer <span class="arrow">→</span> Art Director / Brand System Designer</div>
+        <h4>Production is automated. Direction, taste, and brand system thinking are not.</h4>
+        <p>WEF lists graphic designers among declining roles for the first time in 2025. The roles growing in their place: brand strategists, motion designers, design-systems leads, creative directors.</p>
+        <div class="skills"><span>Brand systems</span><span>Creative direction</span><span>Motion / 3D</span><span>Design-tool prompting</span></div>
+      </div>
+      <div class="reskill">
+        <div class="from-to">Junior Software Engineer <span class="arrow">→</span> ML Engineer / Platform / SRE</div>
+        <h4>Move where AI is the workload, not the competitor</h4>
+        <p>Routine CRUD is being absorbed by AI coding agents. The fast-growing roles use AI heavily but require the kind of system-level reasoning agents still can't reliably provide.</p>
+        <div class="skills"><span>MLOps</span><span>Distributed systems</span><span>Eval &amp; agent design</span><span>Cloud / infra</span></div>
+      </div>
+      <div class="reskill">
+        <div class="from-to">Accountant <span class="arrow">→</span> FP&amp;A / Strategic Finance Partner</div>
+        <h4>Bookkeeping is automated. Interpreting numbers for executives is not.</h4>
+        <p>Financial planning &amp; analysis, controllership, and corporate-strategy roles are growing while transactional accounting shrinks. Add SQL + a forecasting tool and a domain expert is hard to replace.</p>
+        <div class="skills"><span>Modeling</span><span>SQL</span><span>Scenario forecasting</span><span>Stakeholder comms</span></div>
+      </div>
+      <div class="reskill">
+        <div class="from-to">Data Entry / Admin <span class="arrow">→</span> Operations Analyst / Process Designer</div>
+        <h4>The data flows now run themselves. Someone has to design and govern those flows.</h4>
+        <p>One of the largest declining categories globally (WEF), but ops-analyst and process-design roles are absorbing transfers. Domain knowledge of the original workflow is a real advantage.</p>
+        <div class="skills"><span>Process mapping</span><span>RPA / workflow tools</span><span>SQL</span><span>Light analytics</span></div>
+      </div>
+      <div class="reskill">
+        <div class="from-to">Truck Driver / Delivery <span class="arrow">→</span> Skilled Trades / Logistics Operations</div>
+        <h4>Driving is on the long horizon; specialized trades are not</h4>
+        <p>94% of U.S. construction firms cite labor shortages. Plumbing, electrical, HVAC, and skilled-trade apprenticeships have median pay rising faster than inflation, with near-zero AI exposure.</p>
+        <div class="skills"><span>Apprenticeship</span><span>Licensure</span><span>Specialized equipment</span><span>Customer trust</span></div>
+      </div>
+      <div class="reskill">
+        <div class="from-to">Anywhere <span class="arrow">→</span> Healthcare or Care Economy</div>
+        <h4>The single largest hiring sector of the decade</h4>
+        <p>BLS projects healthcare &amp; social assistance as the largest absolute job-growth sector through 2034. Nurse practitioners alone are projected to grow ~46% by 2032. Hands-on care has the lowest AI exposure of any major sector.</p>
+        <div class="skills"><span>Nursing</span><span>Allied health</span><span>Mental-health counseling</span><span>Caregiving / aged care</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CH 08 — SOURCES ============ -->
+<section class="chapter" id="sources">
+  <div class="wrap">
+    <div class="chapter-head">
+      <div class="chapter-num">CH. 08 / METHOD</div>
+      <div>
+        <h2 class="chapter-title">Methodology &amp; sources.</h2>
+        <p class="chapter-intro">
+          Replaceability scores are a synthesis, not a single source's number. For each occupation, we weighed (a) Frey &amp; Osborne automation probability, (b) Felten/Raj/Seamans AI occupational exposure, (c) Goldman Sachs task-coverage estimates, (d) McKinsey's 2025 task-level automation model, (e) Anthropic Economic Index usage data where available, and (f) BLS 2024–2034 employment projections as a reality check on adoption.
+        </p>
+      </div>
+    </div>
+
+    <div class="sources-list">
+      <div class="src">
+        <div class="src-org">McKinsey Global Institute</div>
+        <div class="src-title">Agents, Robots and Us: Skill Partnerships in the Age of AI</div>
+        <div class="src-date">November 2025 · 57% U.S. task-hour automation potential, $2.9T value, 40% of jobs with high task exposure.</div>
+      </div>
+      <div class="src">
+        <div class="src-org">World Economic Forum</div>
+        <div class="src-title">The Future of Jobs Report 2025</div>
+        <div class="src-date">January 2025 · 1,000+ employers, 14M workers, 55 economies. Net +78M jobs by 2030.</div>
+      </div>
+      <div class="src">
+        <div class="src-org">U.S. Bureau of Labor Statistics</div>
+        <div class="src-title">Occupational Outlook Handbook · Employment Projections 2024–2034</div>
+        <div class="src-date">2025–2026 · BLS now explicitly models AI impact for legal, computer, business, and engineering occupations.</div>
+      </div>
+      <div class="src">
+        <div class="src-org">Goldman Sachs Research</div>
+        <div class="src-title">How Will AI Affect the Global Workforce</div>
+        <div class="src-date">Aug 2025, updated 2026 · 300M FTE global exposure; 6–7% transitory U.S. displacement; ~16K monthly job cuts in exposed roles.</div>
+      </div>
+      <div class="src">
+        <div class="src-org">Anthropic</div>
+        <div class="src-title">Economic Index Reports (V1 – V4)</div>
+        <div class="src-date">Dec 2024 – Mar 2026 · Real-usage data showing 35% of Claude.ai use in computer &amp; mathematical tasks; 14% drop in young-worker job-finding in exposed occupations.</div>
+      </div>
+      <div class="src">
+        <div class="src-org">OECD</div>
+        <div class="src-title">Job Creation and Local Economic Development: The Geography of Generative AI</div>
+        <div class="src-date">Nov 2024–2026 · Regional exposure analysis across OECD economies; widening urban-rural divide.</div>
+      </div>
+      <div class="src">
+        <div class="src-org">IMF</div>
+        <div class="src-title">Gen-AI: Artificial Intelligence and the Future of Work</div>
+        <div class="src-date">2024 · 40% global exposure; 60% in advanced economies; 26% in low-income economies.</div>
+      </div>
+      <div class="src">
+        <div class="src-org">Frey &amp; Osborne (Oxford)</div>
+        <div class="src-title">The Future of Employment: How Susceptible Are Jobs to Computerisation?</div>
+        <div class="src-date">2013, updated 2023 · The foundational 47% U.S. occupation-level automation estimate.</div>
+      </div>
+      <div class="src">
+        <div class="src-org">Felten, Raj &amp; Seamans</div>
+        <div class="src-title">Occupational, Industry &amp; Geographic Exposure to AI</div>
+        <div class="src-date">Strategic Management Journal · The primary task-based AI-exposure index used by the OECD.</div>
+      </div>
+      <div class="src">
+        <div class="src-org">Microsoft Research</div>
+        <div class="src-title">AI Applicability Across Occupations · 2024–2025</div>
+        <div class="src-date">Real Bing Copilot usage data ranking 200+ occupations by AI applicability.</div>
+      </div>
+      <div class="src">
+        <div class="src-org">PwC</div>
+        <div class="src-title">Global AI Jobs Barometer 2025</div>
+        <div class="src-date">2025 · 56% wage premium for AI-skilled workers; AI-exposed roles growing 38% since 2019.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-title">The Replaceability Index</div>
+    <p style="margin:0 0 8px;max-width:60ch;">
+      Compiled as a research synthesis. All forecasts are estimates and should be interpreted as ranges, not point predictions. The data is current to June 2026.
+    </p>
+    <p style="margin:0;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;color:var(--muted);">
+      v1.0 · Built for analytical use · No data is collected from this page.
+    </p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   DATA — 98 occupations across 13 sectors
+   Scores synthesized from sources cited in CH 08.
+   ============================================================ */
+const OCCUPATIONS = [
+  // ----- TECH / SOFTWARE -----
+  { role:"Manual QA Tester", sector:"Tech", score:82, salary:"$70K", growth:"-12%", horizon:"1y", employment:65000,
+    summary:"Test case writing and regression testing are now routinely generated by AI. Roles surviving are those focused on test strategy, exploratory testing, and security/compliance QA.",
+    drivers:["High task structure","Verifiable outputs","Mature AI tooling"], evidence:"Anthropic Econ Index · BLS"},
+  { role:"Junior Web Developer", sector:"Tech", score:74, salary:"$85K", growth:"-3%", horizon:"1y", employment:200000,
+    summary:"Template-based sites, simple CRUD, and component scaffolding are heavily AI-assisted. Microsoft's 40-occupation list put web developers explicitly in the high-exposure group.",
+    drivers:["Highly templated work","Boilerplate dominant"], evidence:"Microsoft Research 2025 · WEF"},
+  { role:"Computer Programmer (generic)", sector:"Tech", score:75, salary:"$99K", growth:"-10%", horizon:"1y", employment:115000,
+    summary:"The BLS classifies 'computer programmer' as distinct from 'software developer' and projects decline. PayScope estimates ~74.5% task coverage by current AI.",
+    drivers:["Pure code translation tasks","Distinct from architects"], evidence:"BLS · PayScope 2026"},
+  { role:"Mid-level Software Engineer", sector:"Tech", score:55, salary:"$133K", growth:"+15%", horizon:"5y", employment:1800000,
+    summary:"Routine implementation is heavily AI-assisted, but feature design, code review, debugging, and stakeholder translation remain human-led. Compensation is steady; junior hiring is contracting.",
+    drivers:["Mixed routine + judgment","Augmentation outpaces replacement"], evidence:"BLS · Levels.fyi · Anthropic"},
+  { role:"Senior / Staff Software Engineer", sector:"Tech", score:28, salary:"$280K+", growth:"+17%", horizon:"5y", employment:450000,
+    summary:"Among the most resilient and highest-paying tech roles. AI augments productivity; system design, technical leadership, and cross-team navigation are not automatable today.",
+    drivers:["Architecture","Mentorship","Judgment under uncertainty"], evidence:"Levels.fyi · WEF"},
+  { role:"Software / Solutions Architect", sector:"Tech", score:22, salary:"$185K", growth:"+19%", horizon:"10y", employment:80000,
+    summary:"Highly resistant. Long-horizon tradeoffs, organizational accountability, and integration with business strategy define the role.",
+    drivers:["Accountability","Cross-domain judgment"], evidence:"BLS · WEF"},
+  { role:"Backend / Distributed Systems Engineer", sector:"Tech", score:32, salary:"$165K", growth:"+16%", horizon:"5y", employment:300000,
+    summary:"AI helps write code, but emergent system behavior, debugging at scale, and architecture decisions require humans.",
+    drivers:["Emergent complexity","High stakes"], evidence:"BLS · industry hiring data"},
+  { role:"Mobile App Developer", sector:"Tech", score:48, salary:"$130K", growth:"+8%", horizon:"5y", employment:170000,
+    summary:"Similar curve to general SWE: production work compresses, senior roles persist. Mobile UI is well within current AI capability.",
+    drivers:["Mature platforms","Templated patterns"], evidence:"BLS"},
+  { role:"DevOps / SRE Engineer", sector:"Tech", score:30, salary:"$155K", growth:"+18%", horizon:"5y", employment:240000,
+    summary:"Routine scripting and CI/CD config are automated, but incident judgment, capacity planning, and security posture remain human.",
+    drivers:["Incident response","System judgment"], evidence:"BLS · WEF"},
+  { role:"Data Engineer", sector:"Tech", score:35, salary:"$135K", growth:"+22%", horizon:"5y", employment:220000,
+    summary:"Pipeline code is automatable but understanding messy data and organizational context remains stubbornly human. One of WEF's fastest-growing roles.",
+    drivers:["Data context","Pipeline governance"], evidence:"WEF FoJ 2025"},
+  { role:"ML Engineer", sector:"Tech", score:22, salary:"$161K", growth:"+40%", horizon:"5y", employment:65000,
+    summary:"Ironically resistant. Building, evaluating, and deploying models requires intuition AI itself does not have. Highest-growth tech role per WEF.",
+    drivers:["Model evaluation","Data intuition"], evidence:"WEF · Levels.fyi"},
+  { role:"AI / ML Research Scientist", sector:"Tech", score:15, salary:"$300K+", growth:"+35%", horizon:"10y", employment:25000,
+    summary:"At the absolute frontier. AI is now a research collaborator but cannot independently set research direction or judge novelty.",
+    drivers:["Research taste","Novel problem-formulation"], evidence:"WEF · Anthropic"},
+  { role:"AI Safety / Alignment Researcher", sector:"Tech", score:8, salary:"$300K+", growth:"+50%", horizon:"10y", employment:8000,
+    summary:"Definitionally requires humans in the loop. Among the fastest-growing emerging fields; hiring is constrained by talent supply.",
+    drivers:["Human accountability","Interpretability"], evidence:"Anthropic · academic hiring data"},
+  { role:"Cybersecurity Analyst (SOC L1)", sector:"Tech", score:62, salary:"$112K", growth:"+10%", horizon:"5y", employment:170000,
+    summary:"Alert triage is being aggressively automated. Red teaming and security architecture roles remain robust.",
+    drivers:["Alert pattern matching"], evidence:"WEF · industry data"},
+  { role:"Security Engineer / Red Teamer", sector:"Tech", score:25, salary:"$160K", growth:"+25%", horizon:"5y", employment:90000,
+    summary:"Adversarial thinking, novel exploit development, and incident response require human creativity.",
+    drivers:["Adversarial creativity"], evidence:"WEF"},
+  { role:"Database Administrator", sector:"Tech", score:55, salary:"$117K", growth:"+8%", horizon:"5y", employment:130000,
+    summary:"Tuning, backup, and monitoring are highly automatable; capacity planning and schema design less so.",
+    drivers:["Routine ops"], evidence:"BLS · WEF"},
+  { role:"UX / Product Designer", sector:"Tech", score:38, salary:"$125K", growth:"+13%", horizon:"5y", employment:80000,
+    summary:"Production work is automated; research synthesis, taste, and stakeholder navigation remain human.",
+    drivers:["User empathy","Research synthesis"], evidence:"WEF · Microsoft Research"},
+  { role:"Product Manager", sector:"Tech", score:25, salary:"$150K", growth:"+11%", horizon:"10y", employment:180000,
+    summary:"Prioritization under ambiguity, stakeholder negotiation, and accountability are not automatable. AI assists with specs and analysis.",
+    drivers:["Ambiguity","Org navigation"], evidence:"BLS · WEF"},
+  { role:"Engineering Manager", sector:"Tech", score:18, salary:"$200K", growth:"+10%", horizon:"10y", employment:90000,
+    summary:"People leadership, hiring, motivation, and conflict resolution are fundamentally human.",
+    drivers:["Interpersonal leadership"], evidence:"BLS · WEF"},
+  { role:"Technical Writer", sector:"Tech", score:78, salary:"$80K", growth:"-5%", horizon:"1y", employment:55000,
+    summary:"API docs, tutorials, and reference material are heavily generated by AI. Strategy and content design persist.",
+    drivers:["Structured outputs","Mature tooling"], evidence:"Microsoft Research · BLS"},
+  { role:"L1 IT Support / Help Desk", sector:"Tech", score:80, salary:"$58K", growth:"-8%", horizon:"1y", employment:880000,
+    summary:"AI chatbots handle majority of tier-1 tickets. The role survives at higher tiers and as escalation specialists.",
+    drivers:["Routine queries","Mature deployment"], evidence:"BLS"},
+
+  // ----- LEGAL -----
+  { role:"Paralegal / Legal Assistant", sector:"Legal", score:78, salary:"$60K", growth:"-3%", horizon:"5y", employment:370000,
+    summary:"Document review, contract analysis, and legal research are aggressively automated by Harvey, CoCounsel, and similar. BLS already projects modest decline.",
+    drivers:["Document review","Pattern matching"], evidence:"Goldman Sachs · BLS · Harvey AI"},
+  { role:"Legal Researcher", sector:"Legal", score:65, salary:"$72K", growth:"-2%", horizon:"5y", employment:50000,
+    summary:"Routine case-law search is automated; novel theory development remains human.",
+    drivers:["Search tasks","Synthesis"], evidence:"Demandsage · BLS"},
+  { role:"Lawyer (Associate, BigLaw)", sector:"Legal", score:42, salary:"$190K", growth:"+5%", horizon:"5y", employment:780000,
+    summary:"44% of legal-assistant tasks automatable per Goldman Sachs; partner-track lawyers persist. Junior hiring is compressing.",
+    drivers:["Mixed task profile"], evidence:"Goldman Sachs · ABA"},
+  { role:"Lawyer (Litigator / Partner)", sector:"Legal", score:18, salary:"$280K+", growth:"+6%", horizon:"10y", employment:200000,
+    summary:"Courtroom advocacy, client trust, and strategic judgment are highly resistant.",
+    drivers:["Trust","Adversarial reasoning"], evidence:"BLS · WEF"},
+  { role:"Judge", sector:"Legal", score:8, salary:"$165K", growth:"+1%", horizon:"10y", employment:30000,
+    summary:"Constitutionally and institutionally resistant. Democratic systems require human accountability for adjudication.",
+    drivers:["Accountability","Institutional"], evidence:"WEF"},
+
+  // ----- FINANCE -----
+  { role:"Bookkeeping / Accounting Clerk", sector:"Finance", score:88, salary:"$48K", growth:"-5%", horizon:"1y", employment:1600000,
+    summary:"Largely automated by QuickBooks, Xero, and AI add-ons. BLS cites software automation as a primary driver of decline.",
+    drivers:["High volume","Routine"], evidence:"BLS"},
+  { role:"Tax Preparer", sector:"Finance", score:65, salary:"$52K", growth:"-1%", horizon:"5y", employment:88000,
+    summary:"Routine returns automated; complex tax planning persists.",
+    drivers:["Software substitution"], evidence:"BLS"},
+  { role:"Accountant / Auditor", sector:"Finance", score:48, salary:"$80K", growth:"+5%", horizon:"5y", employment:1500000,
+    summary:"Transactional accounting is shrinking, advisory and CFO-track roles grow. CFO-listing pay was up while other roles flat (Datarails).",
+    drivers:["Task split","Mixed exposure"], evidence:"BLS · TechTarget"},
+  { role:"Junior Financial Analyst", sector:"Finance", score:62, salary:"$72K", growth:"+5%", horizon:"5y", employment:380000,
+    summary:"Modeling, summarization, and reporting are heavily AI-assisted. Senior analyst and PM roles persist with AI as leverage.",
+    drivers:["Analytical templates"], evidence:"Goldman Sachs · TechTarget"},
+  { role:"Bank Teller", sector:"Finance", score:85, salary:"$38K", growth:"-15%", horizon:"1y", employment:330000,
+    summary:"Long-running ATM/digital displacement now accelerating with AI customer agents. WEF lists as a top-declining role.",
+    drivers:["Self-service","Mobile banking"], evidence:"WEF · BLS"},
+  { role:"Insurance Underwriter", sector:"Finance", score:80, salary:"$76K", growth:"-7%", horizon:"5y", employment:110000,
+    summary:"Frey &amp; Osborne classic 98% automation risk; AI risk-modeling now industrialized.",
+    drivers:["Risk algorithms","Structured data"], evidence:"Frey &amp; Osborne · industry"},
+  { role:"Financial Risk Specialist", sector:"Finance", score:58, salary:"$110K", growth:"+8%", horizon:"5y", employment:160000,
+    summary:"Quantitative modeling automated; regulatory judgment and stakeholder communication remain.",
+    drivers:["Quantitative tasks"], evidence:"TechTarget · Datarails"},
+  { role:"Personal Financial Advisor", sector:"Finance", score:38, salary:"$99K", growth:"+13%", horizon:"5y", employment:330000,
+    summary:"Robo-advice has been around a decade and yet advisors persist — trust and behavioral coaching are central.",
+    drivers:["Trust","Behavioral"], evidence:"BLS · Microsoft Research"},
+  { role:"Investment Banker", sector:"Finance", score:35, salary:"$200K+", growth:"+8%", horizon:"5y", employment:55000,
+    summary:"Pitch deck construction, modeling, and research are heavily automated. Deal execution and relationships are not.",
+    drivers:["Relationships","Negotiation"], evidence:"industry · Goldman Sachs"},
+  { role:"CFO / Senior Finance Leader", sector:"Finance", score:18, salary:"$420K+", growth:"+8%", horizon:"10y", employment:18000,
+    summary:"Strategic finance and board accountability. Datarails noted CFO listings as the only finance role with rising pay.",
+    drivers:["Board accountability"], evidence:"Datarails"},
+
+  // ----- HEALTHCARE -----
+  { role:"Medical Transcriptionist", sector:"Healthcare", score:95, salary:"$36K", growth:"-5%", horizon:"1y", employment:50000,
+    summary:"One of the most automated jobs in the economy — 99% of work is AI-transcribed today.",
+    drivers:["Speech-to-text"], evidence:"BLS · Demandsage"},
+  { role:"Medical Coder / Biller", sector:"Healthcare", score:60, salary:"$52K", growth:"+5%", horizon:"5y", employment:200000,
+    summary:"40% of medical coding projected to be automated by 2025; complex coding and audit work persists.",
+    drivers:["Structured docs"], evidence:"Demandsage"},
+  { role:"Radiologist", sector:"Healthcare", score:25, salary:"$485K", growth:"+5%", horizon:"5y", employment:32000,
+    summary:"Routine reads automatable; complex diagnostics and patient consults remain. Workload restructuring, not collapse.",
+    drivers:["Routine reads"], evidence:"WEF · industry"},
+  { role:"Registered Nurse (RN)", sector:"Healthcare", score:8, salary:"$94K", growth:"+6%", horizon:"10y", employment:3400000,
+    summary:"Among the highest-growth, lowest-AI-exposure occupations in the U.S. Physical presence + emotional labor.",
+    drivers:["Physical care","Empathy"], evidence:"BLS · Microsoft"},
+  { role:"Nurse Practitioner", sector:"Healthcare", score:6, salary:"$126K", growth:"+46%", horizon:"10y", employment:280000,
+    summary:"Projected ~46% growth by 2032 — among the fastest-growing occupations in the entire economy.",
+    drivers:["Clinical judgment","Physical care"], evidence:"BLS"},
+  { role:"Physician / Surgeon", sector:"Healthcare", score:12, salary:"$320K+", growth:"+4%", horizon:"10y", employment:780000,
+    summary:"AI augments diagnosis and image interpretation but does not replace clinical judgment or surgical skill.",
+    drivers:["Liability","Manual skill"], evidence:"BLS · WEF"},
+  { role:"Physical Therapist", sector:"Healthcare", score:6, salary:"$99K", growth:"+14%", horizon:"10y", employment:260000,
+    summary:"Hands-on care with high physical adaptability — near-zero AI exposure today.",
+    drivers:["Touch","Physical"], evidence:"Frey &amp; Osborne"},
+  { role:"Mental Health Counselor / Therapist", sector:"Healthcare", score:8, salary:"$54K", growth:"+19%", horizon:"10y", employment:380000,
+    summary:"Among the most AI-resistant occupations. Chatbot products exist but augment, not replace, licensed care.",
+    drivers:["Therapeutic relationship"], evidence:"Careery research"},
+  { role:"Nursing Assistant / CNA", sector:"Healthcare", score:5, salary:"$38K", growth:"+5%", horizon:"10y", employment:1450000,
+    summary:"Direct physical care. Microsoft and Frey &amp; Osborne classify near-zero AI exposure.",
+    drivers:["Direct care"], evidence:"Microsoft Research · BLS"},
+  { role:"Pharmacist", sector:"Healthcare", score:35, salary:"$136K", growth:"+5%", horizon:"5y", employment:330000,
+    summary:"Dispensing and routine checks automatable; counseling and clinical roles persist.",
+    drivers:["Automation of dispensing"], evidence:"BLS"},
+
+  // ----- EDUCATION -----
+  { role:"K-12 Teacher", sector:"Education", score:18, salary:"$63K", growth:"+1%", horizon:"10y", employment:3500000,
+    summary:"Among the most resilient — classroom management, motivation, and developmental support are deeply human.",
+    drivers:["Classroom","Motivation"], evidence:"WEF · BLS"},
+  { role:"University Professor", sector:"Education", score:28, salary:"$85K", growth:"+8%", horizon:"10y", employment:1500000,
+    summary:"Research and teaching are augmented by AI; tenure track persists. Microsoft included some postsecondary teachers in their exposed-jobs list.",
+    drivers:["Research"], evidence:"Microsoft Research · BLS"},
+  { role:"Online Course Instructor", sector:"Education", score:50, salary:"$58K", growth:"+5%", horizon:"5y", employment:120000,
+    summary:"AI-generated curricula and tutors are credible substitutes for low-touch online instruction.",
+    drivers:["Asynchronous","Templated"], evidence:"industry"},
+  { role:"Tutor (in-person)", sector:"Education", score:30, salary:"$45K", growth:"+8%", horizon:"5y", employment:200000,
+    summary:"Trust-based, often parent-mediated. Resilient despite credible AI tutor products.",
+    drivers:["Trust","In-person"], evidence:"industry"},
+  { role:"School Counselor", sector:"Education", score:12, salary:"$62K", growth:"+5%", horizon:"10y", employment:330000,
+    summary:"Among the most resistant — emotional support and crisis response.",
+    drivers:["Emotional support"], evidence:"WEF"},
+
+  // ----- CREATIVE / MEDIA -----
+  { role:"Graphic Designer (production)", sector:"Creative", score:72, salary:"$57K", growth:"-4%", horizon:"5y", employment:265000,
+    summary:"Added to WEF's declining list for first time in 2025. Production design automated; direction-level work persists.",
+    drivers:["Image generation"], evidence:"WEF 2025"},
+  { role:"Junior Copywriter", sector:"Creative", score:75, salary:"$55K", growth:"-7%", horizon:"1y", employment:140000,
+    summary:"50% projected decline in content-writing roles by 2030 per Demandsage. Senior strategists persist.",
+    drivers:["Text generation"], evidence:"Demandsage"},
+  { role:"Translator (non-literary)", sector:"Creative", score:80, salary:"$58K", growth:"-1%", horizon:"1y", employment:80000,
+    summary:"Mature machine translation; specialized legal/medical/literary translation persists.",
+    drivers:["NMT quality"], evidence:"industry"},
+  { role:"Journalist / Reporter", sector:"Creative", score:55, salary:"$57K", growth:"-3%", horizon:"5y", employment:50000,
+    summary:"Routine reporting (sports recaps, earnings) automated; investigative and interpretive work resists.",
+    drivers:["Routine reporting"], evidence:"Microsoft Research"},
+  { role:"Photographer", sector:"Creative", score:45, salary:"$45K", growth:"+4%", horizon:"5y", employment:140000,
+    summary:"Stock/product photography contracts; weddings, events, photojournalism persist.",
+    drivers:["GenAI imagery"], evidence:"industry"},
+  { role:"Video Editor", sector:"Creative", score:55, salary:"$64K", growth:"+7%", horizon:"5y", employment:55000,
+    summary:"Routine cuts and color automated; narrative editing and direction persist.",
+    drivers:["Auto-edit tools"], evidence:"industry"},
+  { role:"Creative / Art Director", sector:"Creative", score:25, salary:"$110K", growth:"+8%", horizon:"10y", employment:90000,
+    summary:"Taste, vision, brand judgment. Microsoft scored creative directors at 85% AI resilience.",
+    drivers:["Taste","Direction"], evidence:"Microsoft Research"},
+  { role:"Musician / Performing Artist", sector:"Creative", score:22, salary:"varies", growth:"+4%", horizon:"10y", employment:175000,
+    summary:"Live performance and emotional resonance resistant; recorded music production faces some pressure.",
+    drivers:["Live performance"], evidence:"industry"},
+
+  // ----- ADMINISTRATIVE / CLERICAL -----
+  { role:"Data Entry Clerk", sector:"Administrative", score:99, salary:"$38K", growth:"-25%", horizon:"1y", employment:170000,
+    summary:"WEF's #1 declining job globally. Frey &amp; Osborne 99% automation probability.",
+    drivers:["Pure data tasks"], evidence:"WEF · Frey &amp; Osborne"},
+  { role:"Administrative Assistant", sector:"Administrative", score:75, salary:"$46K", growth:"-10%", horizon:"5y", employment:1700000,
+    summary:"Scheduling, drafting, and routine coordination automated. Executive-level admins survive.",
+    drivers:["Scheduling","Drafting"], evidence:"WEF · BLS"},
+  { role:"Executive Assistant", sector:"Administrative", score:45, salary:"$70K", growth:"-5%", horizon:"5y", employment:400000,
+    summary:"Higher-trust executive support roles persist; routine admin shrinks.",
+    drivers:["Trust","Discretion"], evidence:"BLS"},
+  { role:"Receptionist", sector:"Administrative", score:78, salary:"$36K", growth:"-8%", horizon:"5y", employment:980000,
+    summary:"Virtual receptionists and automated check-in systems mature.",
+    drivers:["Routine intake"], evidence:"WEF"},
+  { role:"Postal Service Clerk", sector:"Administrative", score:85, salary:"$54K", growth:"-12%", horizon:"5y", employment:90000,
+    summary:"Among WEF's top declining roles. Long-running automation trend, now AI-accelerated.",
+    drivers:["Mature automation"], evidence:"WEF · BLS"},
+
+  // ----- CUSTOMER SERVICE / SALES -----
+  { role:"Customer Service Rep (L1)", sector:"Services", score:78, salary:"$40K", growth:"-5%", horizon:"1y", employment:2900000,
+    summary:"BLS reports 130,000 jobs lost in 12 months to May 2025 — 4.8% YoY decline. Voice agents and chatbots have crossed the quality threshold.",
+    drivers:["Mature voice AI"], evidence:"BLS · Goldman Sachs"},
+  { role:"Telemarketer", sector:"Services", score:99, salary:"$33K", growth:"-30%", horizon:"1y", employment:90000,
+    summary:"Highest automation probability of any major occupation (Frey &amp; Osborne). One of BLS's fastest declining.",
+    drivers:["Scripted","Voice AI"], evidence:"Frey &amp; Osborne · BLS"},
+  { role:"Retail Cashier", sector:"Services", score:75, salary:"$30K", growth:"-10%", horizon:"5y", employment:3200000,
+    summary:"Self-checkout and Amazon-Go-style automation continue compressing headcount.",
+    drivers:["Self-service"], evidence:"WEF · BLS"},
+  { role:"Inside Sales Rep", sector:"Services", score:55, salary:"$58K", growth:"+1%", horizon:"5y", employment:1400000,
+    summary:"Lead qualification and outreach automated; closing roles persist.",
+    drivers:["Outreach automation"], evidence:"Anthropic Index"},
+  { role:"Enterprise / Field Sales", sector:"Services", score:22, salary:"$130K", growth:"+6%", horizon:"10y", employment:300000,
+    summary:"Trust-based, relationship-driven. AI augments research and prep, not the relationship.",
+    drivers:["Trust","Negotiation"], evidence:"WEF"},
+  { role:"Travel Agent", sector:"Services", score:80, salary:"$48K", growth:"+3%", horizon:"5y", employment:80000,
+    summary:"Routine booking automated; specialized leisure and corporate travel agents persist.",
+    drivers:["Booking platforms"], evidence:"industry"},
+
+  // ----- SKILLED TRADES & MANUAL -----
+  { role:"Electrician", sector:"Trades", score:7, salary:"$62K", growth:"+11%", horizon:"10y", employment:760000,
+    summary:"Job-site variability, code knowledge, and manual dexterity. Among the most AI-resistant occupations.",
+    drivers:["Physical","Variability"], evidence:"Frey &amp; Osborne · Anthropic"},
+  { role:"Plumber / Pipefitter", sector:"Trades", score:7, salary:"$61K", growth:"+6%", horizon:"10y", employment:480000,
+    summary:"Same profile as electricians. 94% of contractors cite labor shortages.",
+    drivers:["Physical","Variability"], evidence:"industry"},
+  { role:"HVAC Technician", sector:"Trades", score:8, salary:"$55K", growth:"+9%", horizon:"10y", employment:420000,
+    summary:"Skilled-trade resilience. Diagnostic AI may assist but does not replace site work.",
+    drivers:["Diagnosis + manual"], evidence:"BLS"},
+  { role:"Carpenter / Construction", sector:"Trades", score:9, salary:"$52K", growth:"+4%", horizon:"10y", employment:1000000,
+    summary:"Physical site variability is robotics' Achilles' heel. WEF: construction workers among absolute growth leaders.",
+    drivers:["Site variability"], evidence:"WEF · BLS"},
+  { role:"Auto Mechanic", sector:"Trades", score:18, salary:"$48K", growth:"+3%", horizon:"10y", employment:780000,
+    summary:"EV transition is the larger near-term disruption. Diagnostic AI assists; physical repair remains.",
+    drivers:["Diagnostic AI"], evidence:"BLS"},
+  { role:"Hairdresser / Stylist", sector:"Trades", score:8, salary:"$35K", growth:"+8%", horizon:"10y", employment:680000,
+    summary:"Personal service plus physical skill. Near-zero AI exposure.",
+    drivers:["Touch","Personal"], evidence:"Frey &amp; Osborne"},
+  { role:"Truck Driver", sector:"Transport", score:55, salary:"$54K", growth:"+5%", horizon:"10y", employment:3500000,
+    summary:"Autonomous trucks remain on the longer horizon than once forecast; jobs shift to monitoring/teleoperation.",
+    drivers:["Autonomy lag"], evidence:"industry"},
+  { role:"Delivery Driver", sector:"Transport", score:35, salary:"$40K", growth:"+8%", horizon:"10y", employment:1300000,
+    summary:"Last-mile autonomy remains hard. WEF: among the largest absolute growth roles globally.",
+    drivers:["Last mile"], evidence:"WEF"},
+  { role:"Warehouse Worker", sector:"Transport", score:55, salary:"$37K", growth:"+2%", horizon:"5y", employment:1900000,
+    summary:"Robotics gradually displacing routine picking; complex picking still human.",
+    drivers:["Robotics"], evidence:"BLS"},
+  { role:"Construction Manager", sector:"Trades", score:18, salary:"$104K", growth:"+9%", horizon:"10y", employment:530000,
+    summary:"Site coordination, vendor management, and judgment under uncertainty.",
+    drivers:["Coordination"], evidence:"BLS"},
+
+  // ----- MANAGEMENT / EXECUTIVE -----
+  { role:"Project Manager", sector:"Management", score:38, salary:"$98K", growth:"+7%", horizon:"5y", employment:680000,
+    summary:"Reporting and tracking automated; cross-team coordination and prioritization persist.",
+    drivers:["Reporting auto"], evidence:"BLS"},
+  { role:"Management Consultant", sector:"Management", score:42, salary:"$98K", growth:"+10%", horizon:"5y", employment:980000,
+    summary:"McKinsey itself cut 200 tech roles in 2025 citing AI. Deck creation and research automated; advisory persists.",
+    drivers:["Research auto"], evidence:"McKinsey · industry"},
+  { role:"Senior Executive / VP", sector:"Management", score:15, salary:"$240K+", growth:"+6%", horizon:"10y", employment:230000,
+    summary:"Strategy, accountability, organizational judgment. Among the most resistant roles.",
+    drivers:["Accountability"], evidence:"WEF"},
+  { role:"CEO / Senior Leader", sector:"Management", score:12, salary:"varies", growth:"+6%", horizon:"10y", employment:200000,
+    summary:"Board accountability and stakeholder leadership.",
+    drivers:["Stakeholder leadership"], evidence:"WEF"},
+  { role:"HR Specialist", sector:"Management", score:48, salary:"$67K", growth:"+5%", horizon:"5y", employment:840000,
+    summary:"Resume screening, scheduling, and onboarding-paperwork automated; ER, talent strategy, and culture work persists.",
+    drivers:["Process auto"], evidence:"BLS"},
+  { role:"Recruiter", sector:"Management", score:55, salary:"$64K", growth:"+5%", horizon:"5y", employment:280000,
+    summary:"Sourcing and screening heavily AI-assisted; executive search persists.",
+    drivers:["Sourcing auto"], evidence:"industry"},
+
+  // ----- GOVERNMENT & SOCIAL -----
+  { role:"Social Worker", sector:"Social", score:10, salary:"$58K", growth:"+7%", horizon:"10y", employment:780000,
+    summary:"Crisis work, court navigation, and trust. Highly resistant.",
+    drivers:["Crisis","Trust"], evidence:"Careery"},
+  { role:"Police Officer", sector:"Social", score:18, salary:"$72K", growth:"+3%", horizon:"10y", employment:670000,
+    summary:"Field judgment, community work, physical presence. AI is administrative support, not replacement.",
+    drivers:["Field judgment"], evidence:"BLS"},
+  { role:"Firefighter / EMT", sector:"Social", score:6, salary:"$54K", growth:"+4%", horizon:"10y", employment:580000,
+    summary:"Emergency response in unpredictable environments — Microsoft's 97% resilience score.",
+    drivers:["Emergency"], evidence:"Microsoft Research"},
+  { role:"Government Policy Analyst", sector:"Social", score:38, salary:"$80K", growth:"+5%", horizon:"5y", employment:80000,
+    summary:"Research and drafting automated; political judgment and stakeholder engagement persist.",
+    drivers:["Research auto"], evidence:"industry"},
+
+  // ----- ARCHITECTURE & BUILT ENVIRONMENT -----
+  { role:"Architect (Building / Licensed)", sector:"Architecture", score:32, salary:"$94K", growth:"+5%", horizon:"5y", employment:130000,
+    summary:"Generative design tools (Autodesk Forma, Midjourney, Spacemaker) automate concept iteration and rendering, but licensed architects carry legal accountability for buildings — Code compliance, site judgment, client navigation, and stamp-of-record liability stay human. BLS explicitly flagged architects in its 2024 AI-impact case studies as augmented rather than displaced.",
+    drivers:["Legal liability","Site judgment","Client work","Code compliance"], evidence:"BLS 2024 AI case studies · AIA"},
+  { role:"Architectural Drafter", sector:"Architecture", score:68, salary:"$62K", growth:"-2%", horizon:"5y", employment:200000,
+    summary:"The most exposed role in the architecture stack. CAD drafting, construction documents, and 2D-to-3D translation are heavily automated by AI-assisted Revit, ArchiCAD, and generative tools. BLS projects modest decline; the role increasingly merges into BIM coordination.",
+    drivers:["CAD automation","Routine documentation","Generative design"], evidence:"BLS · Microsoft Research"},
+  { role:"Interior Designer", sector:"Architecture", score:48, salary:"$62K", growth:"+4%", horizon:"5y", employment:90000,
+    summary:"AI generates moodboards, layouts, and visualizations in seconds — entry-level production work compresses. Client-facing residential and high-end commercial design persists; taste, material sourcing, and on-site judgment remain valuable.",
+    drivers:["Visualization tools","Moodboard automation"], evidence:"industry · WEF"},
+  { role:"Landscape Architect", sector:"Architecture", score:28, salary:"$77K", growth:"+5%", horizon:"5y", employment:23000,
+    summary:"Site-specific work, ecological knowledge, regulatory navigation, and the inherently outdoor / variable nature of the work make this resistant. AI assists with planting palettes and visualization.",
+    drivers:["Site-specific","Ecological judgment"], evidence:"BLS"},
+  { role:"Urban / City Planner", sector:"Architecture", score:25, salary:"$81K", growth:"+4%", horizon:"10y", employment:43000,
+    summary:"Public process, stakeholder negotiation, political navigation, and policy judgment dominate the work. AI assists with zoning analysis, traffic simulation, and scenario modeling but does not replace planners.",
+    drivers:["Public process","Political"], evidence:"BLS · APA"},
+  { role:"Civil Engineer", sector:"Architecture", score:30, salary:"$95K", growth:"+6%", horizon:"5y", employment:330000,
+    summary:"Routine structural calculations and standard-design tasks are AI-assisted; project management, regulatory compliance, and signed-and-stamped accountability remain human. BLS 2024 projections include AI exposure but still show growth.",
+    drivers:["Stamp liability","Regulatory"], evidence:"BLS 2024 AI case studies"},
+  { role:"Mechanical Engineer", sector:"Architecture", score:35, salary:"$99K", growth:"+10%", horizon:"5y", employment:300000,
+    summary:"Generative design and simulation tools automate iteration; integration, manufacturing constraints, and cross-disciplinary judgment remain. BLS lists as growth occupation.",
+    drivers:["Generative design","Simulation"], evidence:"BLS"},
+  { role:"Surveyor", sector:"Architecture", score:42, salary:"$68K", growth:"+5%", horizon:"5y", employment:50000,
+    summary:"Drones, LiDAR, and AI processing automate much of the data capture and reduction; licensed surveyors retain legal authority over boundary determinations and stamped plats.",
+    drivers:["Drone capture","Data automation"], evidence:"BLS"}
+];
+
+/* ============================================================
+   SETUP: filters + render
+   ============================================================ */
+const sectors = [...new Set(OCCUPATIONS.map(o => o.sector))].sort();
+const sel = document.getElementById('filterSector');
+sectors.forEach(s => {
+  const opt = document.createElement('option'); opt.value = s; opt.textContent = s;
+  sel.appendChild(opt);
+});
+
+const SECTOR_COLORS = {
+  Tech: "#1B3A5C", Legal: "#7A4D8C", Finance: "#0F6B8A", Healthcare: "#2E7D6B",
+  Education: "#5A7A2C", Creative: "#C9542C", Administrative: "#8C5A2E",
+  Services: "#B23A3A", Trades: "#3A6E3A", Transport: "#8C7A3C",
+  Management: "#3A4F6E", Social: "#7A3C5C", Architecture: "#A87A2C"
+};
+
+function riskBadge(score) {
+  if (score >= 80) return `<span class="badge badge-critical">Critical</span>`;
+  if (score >= 60) return `<span class="badge badge-risk">High</span>`;
+  if (score >= 35) return `<span class="badge badge-watch">Moderate</span>`;
+  return `<span class="badge badge-safe">Low</span>`;
+}
+
+function riskLevel(score) {
+  if (score >= 80) return "critical";
+  if (score >= 60) return "risk";
+  if (score >= 35) return "watch";
+  return "safe";
+}
+
+function heatColor(score) {
+  // smooth interpolation from teal (low) → ochre → crimson (high)
+  if (score < 50) {
+    const t = score / 50;
+    // 46,125,107 → 201,154,59
+    const r = Math.round(46 + (201 - 46) * t);
+    const g = Math.round(125 + (154 - 125) * t);
+    const b = Math.round(107 + (59 - 107) * t);
+    return `rgb(${r},${g},${b})`;
+  } else {
+    const t = (score - 50) / 50;
+    // 201,154,59 → 178,58,58
+    const r = Math.round(201 + (178 - 201) * t);
+    const g = Math.round(154 + (58 - 154) * t);
+    const b = Math.round(59 + (58 - 59) * t);
+    return `rgb(${r},${g},${b})`;
+  }
+}
+
+let sortKey = 'score';
+let sortAsc = false;
+let currentRows = OCCUPATIONS.slice();
+
+function applyFilters() {
+  const sector = document.getElementById('filterSector').value;
+  const risk = document.getElementById('filterRisk').value;
+  const search = document.getElementById('filterSearch').value.toLowerCase().trim();
+  currentRows = OCCUPATIONS.filter(o => {
+    if (sector !== 'all' && o.sector !== sector) return false;
+    if (risk !== 'all' && riskLevel(o.score) !== risk) return false;
+    if (search && !o.role.toLowerCase().includes(search) && !o.sector.toLowerCase().includes(search)) return false;
+    return true;
+  });
+  sortRows();
+  render();
+}
+
+function sortRows() {
+  currentRows.sort((a, b) => {
+    let av = a[sortKey], bv = b[sortKey];
+    if (sortKey === 'rank') { av = a.score; bv = b.score; }
+    if (sortKey === 'salary') {
+      // strip $ and K and + and 'varies'
+      const parse = v => {
+        if (v === 'varies' || !v) return 0;
+        return parseFloat(v.replace(/[^0-9.]/g, ''));
+      };
+      av = parse(a.salary); bv = parse(b.salary);
+    }
+    if (sortKey === 'growth') {
+      av = parseFloat(a.growth.replace('%','').replace('+',''));
+      bv = parseFloat(b.growth.replace('%','').replace('+',''));
+    }
+    if (sortKey === 'horizon') {
+      const map = { '1y': 1, '5y': 2, '10y': 3 };
+      av = map[a.horizon]; bv = map[b.horizon];
+    }
+    if (typeof av === 'string') {
+      return sortAsc ? av.localeCompare(bv) : bv.localeCompare(av);
+    }
+    return sortAsc ? av - bv : bv - av;
+  });
+}
+
+function render() {
+  const body = document.getElementById('rankBody');
+  document.getElementById('rowCount').textContent = currentRows.length;
+  if (currentRows.length === 0) {
+    body.innerHTML = '<tr><td colspan="8" class="empty-state">No occupations match these filters.</td></tr>';
+    return;
+  }
+  body.innerHTML = currentRows.map((o, i) => {
+    const color = heatColor(o.score);
+    return `
+      <tr data-idx="${i}" class="row-main">
+        <td style="font-family:'JetBrains Mono',monospace;color:var(--muted);">${String(i+1).padStart(2,'0')}</td>
+        <td class="role">${o.role}</td>
+        <td class="sector"><span style="display:inline-block;width:7px;height:7px;background:${SECTOR_COLORS[o.sector]};margin-right:7px;vertical-align:middle;"></span>${o.sector}</td>
+        <td>
+          <div class="heatbar">
+            <div class="track"><div class="fill" style="width:${o.score}%;background:${color};"></div></div>
+            <div class="val">${o.score}</div>
+          </div>
+        </td>
+        <td style="font-family:'JetBrains Mono',monospace;font-size:12px;">${o.salary}</td>
+        <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:${o.growth.includes('-') ? 'var(--risk)' : 'var(--safe)'};">${o.growth}</td>
+        <td>${riskBadge(o.score)}</td>
+        <td style="text-align:right;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:14px;">+</td>
+      </tr>
+      <tr class="detail" data-idx="${i}">
+        <td colspan="8">
+          <div class="detail-inner">
+            <div>
+              <h4>${o.role}</h4>
+              <p>${o.summary}</p>
+              <div style="margin-top:14px;">
+                ${o.drivers.map(d => `<span class="detail-tag">${d}</span>`).join('')}
+              </div>
+              <p style="margin-top:18px;font-size:12px;color:var(--muted);">
+                <b style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);">Primary evidence ·</b> ${o.evidence}
+              </p>
+            </div>
+            <div>
+              <div class="detail-stats">
+                <div class="detail-stat"><div class="l">Replaceability</div><div class="v" style="color:${color};">${o.score}/100</div></div>
+                <div class="detail-stat"><div class="l">Time horizon</div><div class="v">${o.horizon === '1y' ? '< 1 yr' : o.horizon === '5y' ? '~5 yr' : '~10 yr'}</div></div>
+                <div class="detail-stat"><div class="l">U.S. median pay</div><div class="v" style="font-size:18px;">${o.salary}</div></div>
+                <div class="detail-stat"><div class="l">Growth '24–'34</div><div class="v" style="font-size:18px;color:${o.growth.includes('-') ? 'var(--risk)' : 'var(--safe)'};">${o.growth}</div></div>
+              </div>
+              <div style="margin-top:14px;font-size:12px;color:var(--muted);">
+                Workforce size: ~${(o.employment/1000).toFixed(o.employment < 100000 ? 1 : 0)}K U.S.
+              </div>
+            </div>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  // attach row expansion
+  body.querySelectorAll('tr.row-main').forEach(tr => {
+    tr.addEventListener('click', () => {
+      const idx = tr.dataset.idx;
+      const detail = body.querySelector(`tr.detail[data-idx="${idx}"]`);
+      const isOpen = detail.classList.contains('show');
+      // close all
+      body.querySelectorAll('tr.detail').forEach(d => d.classList.remove('show'));
+      body.querySelectorAll('tr.row-main').forEach(d => d.classList.remove('expanded'));
+      if (!isOpen) {
+        detail.classList.add('show');
+        tr.classList.add('expanded');
+        tr.querySelector('td:last-child').textContent = '×';
+      } else {
+        tr.querySelector('td:last-child').textContent = '+';
+      }
+    });
+  });
+
+  // update sorted indicator
+  document.querySelectorAll('table.rank thead th').forEach(th => {
+    th.classList.remove('sorted', 'asc');
+    if (th.dataset.sort === sortKey) {
+      th.classList.add('sorted');
+      if (sortAsc) th.classList.add('asc');
+    }
+  });
+}
+
+document.querySelectorAll('table.rank thead th').forEach(th => {
+  th.addEventListener('click', () => {
+    const key = th.dataset.sort;
+    if (sortKey === key) sortAsc = !sortAsc;
+    else { sortKey = key; sortAsc = false; }
+    sortRows();
+    render();
+  });
+});
+
+document.getElementById('filterSector').addEventListener('change', applyFilters);
+document.getElementById('filterRisk').addEventListener('change', applyFilters);
+document.getElementById('filterSearch').addEventListener('input', applyFilters);
+
+applyFilters();
+
+/* ============================================================
+   CHARTS — Chart.js
+   ============================================================ */
+
+const C_INK = '#0E1419';
+const C_PAPER = '#F6F3EC';
+const C_MUTED = '#5A6473';
+const C_ACCENT = '#1B3A5C';
+const C_SAFE = '#2E7D6B';
+const C_RISK = '#B23A3A';
+const C_WATCH = '#C99A3B';
+
+// Defensive Chart.js setup — verify it loaded and set defaults safely
+function setupCharts() {
+  if (typeof Chart === 'undefined') {
+    console.error('Chart.js failed to load. Charts will not render.');
+    document.querySelectorAll('.chart-canvas-wrap').forEach(el => {
+      el.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-family:JetBrains Mono,monospace;font-size:11px;letter-spacing:0.1em;text-align:center;padding:20px;">CHART LIBRARY UNAVAILABLE<br><span style="opacity:0.6;text-transform:none;letter-spacing:0;font-family:Inter,sans-serif;margin-top:8px;display:block;">Check internet connection and reload.</span></div>';
+    });
+    return false;
+  }
+  // safe defaults
+  Chart.defaults.font = Chart.defaults.font || {};
+  Chart.defaults.font.family = "'Inter', sans-serif";
+  Chart.defaults.color = C_MUTED;
+  Chart.defaults.borderColor = '#D9D2C2';
+  if (Chart.defaults.plugins && Chart.defaults.plugins.legend && Chart.defaults.plugins.legend.labels) {
+    Chart.defaults.plugins.legend.labels.font = Chart.defaults.plugins.legend.labels.font || {};
+    Chart.defaults.plugins.legend.labels.font.family = "'JetBrains Mono', monospace";
+    Chart.defaults.plugins.legend.labels.font.size = 11;
+  }
+  return true;
+}
+
+function makeChart(canvasId, config) {
+  try {
+    const el = document.getElementById(canvasId);
+    if (!el) return;
+    new Chart(el, config);
+  } catch (e) {
+    console.error('Chart "' + canvasId + '" failed:', e);
+    const el = document.getElementById(canvasId);
+    if (el && el.parentElement) {
+      el.parentElement.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-family:JetBrains Mono,monospace;font-size:11px;">CHART RENDER ERROR</div>';
+    }
+  }
+}
+
+if (setupCharts()) {
+
+// ----- Net Jobs Chart -----
+makeChart('netJobsChart', {
+  type: 'bar',
+  data: {
+    labels: ['Displaced', 'Created', 'Net change'],
+    datasets: [{
+      data: [-92, 170, 78],
+      backgroundColor: [C_RISK, C_SAFE, C_ACCENT],
+      borderColor: [C_RISK, C_SAFE, C_ACCENT],
+      borderWidth: 0,
+      barPercentage: 0.6
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => `${Math.abs(ctx.parsed.y)}M jobs` } }
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 13 } } },
+      y: {
+        ticks: { callback: v => `${v}M`, font: { size: 11 } },
+        grid: { color: '#E6E0D0' }
+      }
+    }
+  }
+});
+
+// ----- Sector Chart -----
+const sectorData = [
+  { s: "Office & Admin Support", v: 46 },
+  { s: "Manufacturing", v: 45 },
+  { s: "Customer Service", v: 41 },
+  { s: "Data Processing", v: 38 },
+  { s: "Financial Services (basic)", v: 37 },
+  { s: "Legal Services", v: 44 },
+  { s: "Media & Creative", v: 32 },
+  { s: "Sales", v: 30 },
+  { s: "Education", v: 22 },
+  { s: "Healthcare", v: 17 },
+  { s: "Skilled Trades", v: 6 },
+  { s: "Installation & Repair", v: 4 }
+];
+makeChart('sectorChart', {
+  type: 'bar',
+  data: {
+    labels: sectorData.map(d => d.s),
+    datasets: [{
+      data: sectorData.map(d => d.v),
+      backgroundColor: sectorData.map(d => heatColor(d.v * 1.4)),
+      borderWidth: 0,
+      barPercentage: 0.75
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => `${ctx.parsed.x}% of sector tasks` } }
+    },
+    scales: {
+      x: {
+        max: 50, ticks: { callback: v => `${v}%`, font: { size: 11 } },
+        grid: { color: '#E6E0D0' }
+      },
+      y: { grid: { display: false }, ticks: { font: { size: 12 } } }
+    }
+  }
+});
+
+// ----- Tech Sub-roles Chart -----
+const techRoles = OCCUPATIONS.filter(o => o.sector === 'Tech')
+  .sort((a,b) => b.score - a.score);
+makeChart('techChart', {
+  type: 'bar',
+  data: {
+    labels: techRoles.map(r => r.role),
+    datasets: [{
+      data: techRoles.map(r => r.score),
+      backgroundColor: techRoles.map(r => heatColor(r.score)),
+      borderWidth: 0,
+      barPercentage: 0.7
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => `${ctx.parsed.x}/100 replaceability` } }
+    },
+    scales: {
+      x: {
+        max: 100,
+        ticks: { color: 'rgba(246,243,236,0.5)', font: { size: 11 } },
+        grid: { color: 'rgba(246,243,236,0.08)' }
+      },
+      y: {
+        ticks: { color: C_PAPER, font: { size: 12 } },
+        grid: { display: false }
+      }
+    }
+  }
+});
+
+// ----- Scatter Chart -----
+const scatterDatasets = sectors.map(s => ({
+  label: s,
+  data: OCCUPATIONS.filter(o => o.sector === s).map(o => ({
+    x: o.employment,
+    y: o.score,
+    role: o.role,
+    salary: o.salary,
+    growth: o.growth,
+    sector: o.sector
+  })),
+  backgroundColor: SECTOR_COLORS[s] + 'CC',
+  borderColor: SECTOR_COLORS[s],
+  borderWidth: 1,
+  pointRadius: 7,
+  pointHoverRadius: 11
+}));
+
+makeChart('scatterChart', {
+  type: 'scatter',
+  data: { datasets: scatterDatasets },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#F6F3EC',
+        titleColor: '#0E1419',
+        bodyColor: '#2A2F38',
+        borderColor: '#1B3A5C',
+        borderWidth: 1,
+        padding: 12,
+        titleFont: { family: "'Fraunces', serif", size: 15 },
+        bodyFont: { family: "'Inter', sans-serif", size: 12 },
+        callbacks: {
+          title: items => items[0].raw.role,
+          label: ctx => [
+            `Sector: ${ctx.raw.sector}`,
+            `Replaceability: ${ctx.raw.y}/100`,
+            `U.S. employment: ~${(ctx.raw.x/1000).toFixed(0)}K`,
+            `Median pay: ${ctx.raw.salary}`,
+            `Growth: ${ctx.raw.growth}`
+          ]
+        }
+      }
+    },
+    scales: {
+      x: {
+        type: 'logarithmic',
+        title: { display: true, text: 'U.S. employment (log scale)', color: 'rgba(246,243,236,0.7)', font: { family: "'JetBrains Mono', monospace", size: 11, weight: '500' } },
+        ticks: { color: 'rgba(246,243,236,0.5)', font: { size: 10 }, callback: v => {
+          const allowed = [10000,30000,100000,300000,1000000,3000000];
+          if (allowed.includes(v)) return v >= 1000000 ? `${v/1000000}M` : `${v/1000}K`;
+          return '';
+        }},
+        grid: { color: 'rgba(246,243,236,0.08)' }
+      },
+      y: {
+        min: 0, max: 100,
+        title: { display: true, text: 'Replaceability score', color: 'rgba(246,243,236,0.7)', font: { family: "'JetBrains Mono', monospace", size: 11, weight: '500' } },
+        ticks: { color: 'rgba(246,243,236,0.5)', font: { size: 10 } },
+        grid: { color: 'rgba(246,243,236,0.08)' }
+      }
+    }
+  }
+});
+
+// scatter legend
+const legend = document.getElementById('scatterLegend');
+sectors.forEach(s => {
+  const el = document.createElement('span');
+  el.innerHTML = `<i style="background:${SECTOR_COLORS[s]};"></i>${s}`;
+  legend.appendChild(el);
+});
+
+// ----- Country Chart -----
+const countries = [
+  { c: "Sweden", v: 88 },
+  { c: "Austria", v: 80 },
+  { c: "Finland", v: 80 },
+  { c: "Germany", v: 51 },
+  { c: "OECD avg (ICT)", v: 57 },
+  { c: "United States", v: 54 },
+  { c: "United Kingdom", v: 48 },
+  { c: "France", v: 42 },
+  { c: "Korea", v: 31 },
+  { c: "Japan", v: 27 }
+];
+makeChart('countryChart', {
+  type: 'bar',
+  data: {
+    labels: countries.map(c => c.c),
+    datasets: [{
+      data: countries.map(c => c.v),
+      backgroundColor: countries.map(c => c.c === 'OECD avg (ICT)' ? C_RISK : C_ACCENT),
+      borderWidth: 0,
+      barPercentage: 0.7
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => `${ctx.parsed.y}% of ICT firms using AI` } }
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+      y: {
+        max: 100, ticks: { callback: v => `${v}%`, font: { size: 11 } },
+        grid: { color: '#E6E0D0' }
+      }
+    }
+  }
+});
+
+} // end if (setupCharts())
+
+</script>
+
+</body>
+</html>

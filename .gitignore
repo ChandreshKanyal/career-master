@@ -1,0 +1,36 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Next.js
+app/.next/
+app/out/
+app/build/
+
+# Database (local only — contains personal data)
+app/dev.db
+app/dev.db-journal
+
+# Environment / secrets
+app/.env
+app/.env.*
+
+# Generated Prisma client
+app/src/generated/
+
+# TypeScript
+*.tsbuildinfo
+app/next-env.d.ts
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Misc
+*.pem
+.vercel
