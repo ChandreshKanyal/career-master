@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { fetchJobs, ROLE_QUERIES, TIMEFRAME_DAYS } from "@/lib/jobs";
+import { fetchAllJobs, ROLE_QUERIES, TIMEFRAME_DAYS } from "@/lib/jobs";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
     .slice(0, 80);
 
   try {
-    const data = await fetchJobs(city, role, page, noCache, timeframe, keywords);
+    const data = await fetchAllJobs(city, role, page, noCache, timeframe, keywords);
     return NextResponse.json(data);
   } catch (e) {
     const message = e instanceof Error ? e.message : "Unknown error";

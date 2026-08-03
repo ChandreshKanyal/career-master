@@ -3,17 +3,23 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "NODE_OPTIONS=--dns-result-order=ipv4first next dev",
+    "build": "NODE_OPTIONS=--dns-result-order=ipv4first next build",
+    "start": "NODE_OPTIONS=--dns-result-order=ipv4first next start",
+    "lint": "eslint",
+    "scrape": "NODE_OPTIONS=--dns-result-order=ipv4first tsx scripts/scrape-jobs.ts --verbose"
   },
   "dependencies": {
     "@prisma/adapter-better-sqlite3": "^7.8.0",
     "@prisma/client": "^7.8.0",
+    "@types/node-cron": "^3.0.11",
     "better-sqlite3": "^12.11.1",
-    "next": "16.2.9",
-    "prisma": "^7.8.0",
+    "cheerio": "^1.2.0",
+    "next": "^16.2.9",
+    "node-cron": "^4.5.0",
+    "playwright": "^1.61.1",
+    "playwright-extra": "^4.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "recharts": "^3.9.0"
@@ -26,6 +32,7 @@
     "dotenv": "^17.4.2",
     "eslint": "^9",
     "eslint-config-next": "16.2.9",
+    "prisma": "^7.8.0",
     "tailwindcss": "^4",
     "tsx": "^4.22.4",
     "typescript": "^5"

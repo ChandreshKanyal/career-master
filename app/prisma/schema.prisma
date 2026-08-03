@@ -191,6 +191,29 @@ model SavedJob {
   @@unique([profileId, jobId])
 }
 
+/// TTL cache for scraped jobs (LinkedIn, Indeed, Naukri). 6-hour expiry.
+model ScrapedJob {
+  id          String   @id
+  title       String
+  company     String
+  location    String
+  postedAt    String
+  applyUrl    String
+  snippet     String
+  description String
+  tags        String   @default("[]")
+  salaryMin   Float?
+  salaryMax   Float?
+  source      String
+  city        String
+  role        String   @default("all")
+  scrapedAt   DateTime @default(now())
+  expiresAt   DateTime
+
+  @@index([city, expiresAt])
+  @@index([source])
+}
+
 model SkillRating {
   id        Int     @id @default(autoincrement())
   profile   Profile @relation(fields: [profileId], references: [id])
